@@ -1,6 +1,8 @@
 # Encrypting a sequence or a set of dependent messages
 
-The `crypto_secretbox`, `crypto_box` and `crypto_seal` APIs are designed to encrypt **independent** messages.
+[AEAD](aead.md) and [`crypto_secretbox`](secretbox.md) authenticate each message independently.
+
+A valid tag does not tell the recipient whether a message was replayed or whether another message is missing.
 
 However, applications may wish to encrypt a set of messages with the following constraints:
 
@@ -88,7 +90,9 @@ If two or more parties share the same secret key, increment the nonce after each
 
 Each party can start with a different initialization vector and send it to its peers, but a better approach is to simply use different keys. Even if `kAB` and `kBA` are known by both parties, messages sent by `A` to `B` are encrypted using the secret key `kAB`, whereas messages sent by `B` to `A` will be encrypted using `kBA`.
 
-The key exchange API (`crypto_kx()` functions) creates two different keys for that purpose.
+When using [`crypto_kem`](../public-key_cryptography/key_encapsulation.md) to establish a shared secret, derive `kAB` and `kBA` from that secret with [`crypto_kdf_derive_from_key()`](../key_derivation/README.md).
+
+Both parties use the same context and subkey IDs: for example, `1` for `kAB` and `2` for `kBA`.
 
 ## Short nonces
 

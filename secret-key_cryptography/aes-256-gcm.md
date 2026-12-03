@@ -213,6 +213,12 @@ It is equivalent to calling `randombytes_buf()` but improves code clarity and ca
 
 The nonce is 96 bits long. In order to prevent nonce reuse, if a key is being reused, it is recommended to increment the previous nonce instead of generating a random nonce for each message.
 
-To prevent nonce reuse in a client-server protocol, either use different keys for each direction, or make sure that a bit is masked in one direction, and set in the other. The `crypto_kx_*()` API can be used to do so.
+Use a separate AES-GCM key for each direction of a client-server protocol.
+
+After establishing a shared secret with [`crypto_kem`](../public-key_cryptography/key_encapsulation.md), derive both keys with [`crypto_kdf_derive_from_key()`](../key_derivation/README.md).
+
+Use the same context and distinct subkey IDs for client-to-server and server-to-client traffic.
+
+If both directions must use the same key, reserve one nonce bit for the direction and use a counter for the remaining bits.
 
 When using AES-GCM, it is also recommended to switch to a new key before reaching \~ 350 GB encrypted with the same key. If frequent rekeying is not an option, use (X)ChaCha20-Poly1305 instead.

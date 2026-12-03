@@ -1,5 +1,11 @@
 # Key exchange
 
+`crypto_kx` uses X25519 and is not post-quantum secure.
+
+For new protocols that need a shared secret for encryption, use [`crypto_kem` with an AEAD or `crypto_secretbox`](../public-key_cryptography/key_encapsulation.md).
+
+Unlike `crypto_kx`, the KEM does not take a sender key pair or produce separate keys for each direction.
+
 ## Example (client-side)
 
 ``` c

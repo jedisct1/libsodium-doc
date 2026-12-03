@@ -4,6 +4,10 @@ A set of low-level APIs to perform computations over the edwards25519 curve, onl
 
 Points are represented as their Y coordinate.
 
+Use these operations when a protocol requires edwards25519 arithmetic.
+
+For new public-key encryption, establish a shared secret with [`crypto_kem`](../public-key_cryptography/key_encapsulation.md) and encrypt the payload with [AEAD](../secret-key_cryptography/aead.md) or [`crypto_secretbox`](../secret-key_cryptography/secretbox.md) rather than building an encryption scheme from point operations.
+
 ## Example
 
 Perform a secure two-party computation of `f(x) = p(x)^k`. `x` is the input sent to the second party by the first party after blinding it using a random invertible scalar `r`, and `k` is a secret key only known by the second party. `p(x)` is a hash-to-curve function.

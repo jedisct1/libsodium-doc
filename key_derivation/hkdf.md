@@ -54,7 +54,9 @@ The generated keys satisfy the typical requirements of keys used for symmetric c
 
 Contexts don’t have to be secret. They just need to be distinct in order to produce distinct keys from the same master key.
 
-Any `crypto_kdf_hkdf_sha256_KEYBYTES` bytes key that appears to be sampled from a uniform distribution can be used for the `prk`. For example, the output of a key exchange mechanism (such as `crypto_kx_*`) can be used as a master key.
+Any pseudorandom key of `crypto_kdf_hkdf_sha256_KEYBYTES` bytes can serve as `prk`.
+
+For example, use the shared secret from [`crypto_kem`](../public-key_cryptography/key_encapsulation.md) as `prk` and expand it with distinct context strings to derive an [AEAD](../secret-key_cryptography/aead.md) key for each direction of a connection.
 
 For convenience, the `crypto_kdf_hkdf_sha256_keygen()` function creates a random `prk`.
 

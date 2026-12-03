@@ -132,7 +132,19 @@ Creates a random, secret key to encrypt a stream, and stores it into `k`.
 
 Note that using this function is not required to obtain a suitable key: the `secretstream` API can use any secret key whose size is `crypto_secretstream_xchacha20poly1305_KEYBYTES` bytes.
 
-Network protocols can leverage the key exchange API in order to get a shared key that can be used to encrypt streams. Similarly, file encryption applications can use the password hashing API to get a key that can be used with the functions below.
+To encrypt a stream for a recipient, use [`crypto_kem`](../public-key_cryptography/key_encapsulation.md) with the recipient’s authenticated public key to establish a shared secret.
+
+Send the KEM ciphertext along with the stream header so the recipient can recover the shared secret.
+
+For a bidirectional connection, use the shared secret as the master key for [`crypto_kdf_derive_from_key()`](../key_derivation/README.md).
+
+Derive a `crypto_secretstream_xchacha20poly1305_KEYBYTES`-byte key for each direction.
+
+Both peers use the same 8-byte context and agree on the subkey IDs: for example, `1` for client-to-server traffic and `2` for server-to-client traffic.
+
+Encapsulation alone does not authenticate the sender.
+
+For password-based file encryption, use the [password hashing API](../password_hashing/README.md) to derive the stream key.
 
 ``` c
 int crypto_secretstream_xchacha20poly1305_init_push

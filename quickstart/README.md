@@ -86,6 +86,10 @@ Some returned values must be checked. For example, the outcome of the verificati
 
 ## How do I encrypt data?
 
+If you have the recipient’s public key but no shared secret, use [key encapsulation followed by authenticated encryption](#how-can-a-and-b-securely-communicate-without-a-pre-shared-secret-key).
+
+If you can already share a secret key securely, no key encapsulation is needed.
+
 ### One-shot encryption where everything fits in memory
 
 1.  Create a secret key using `crypto_secretbox_keygen()`.
@@ -111,15 +115,25 @@ Secret file metadata should be part of the encrypted data, and non-secret metada
 
 ## How can `A` and `B` securely communicate without a pre-shared secret key?
 
-Use the [key exchange API](../key_exchange/README.md):
+For new applications, use the [`crypto_kem` API](../public-key_cryptography/key_encapsulation.md) (libsodium 1.0.22 or later) to establish a shared secret, then encrypt the message with that secret.
 
-1.  `A` and `B` both call `crypto_kx_keypair()` to create their own key pair. Secret keys must remain secret, but `A` can send their public key to `B` or make it available to everyone. The same applies to `B`.
-2.  `A` uses `crypto_kx_client_session_keys()` along with `B`’s public key and their own key pair to create a set of shared keys to communicate with `B`.
-3.  `B` uses `crypto_kx_server_session_keys()` along with `A`’s public key and their own key pair to create a set of shared keys to communicate with `A`.
+The KEM uses X-Wing, which combines ML-KEM768 with X25519.
 
-The shared keys computed by `A` and `B` will be identical. There are two of them, so one can be used to encrypt and decrypt messages in one direction (from `A` to `B`), and the other can be used to encrypt and decrypt messages in the other direction (from `B` to `A`).
+1.  `B` generates a recipient key pair with `crypto_kem_keypair(pk, sk)` and keeps `sk` secret. `A` needs an authentic copy of `B`’s public key, for example one whose fingerprint they have checked with `B`.
 
-To encrypt and decrypt data using one of these shared secret keys, use one of `crypto_secretbox_*()`, `crypto_secretstream_*()`, or `crypto_aead_*()`.
+2.  `A` calls `crypto_kem_enc(ct, key, pk)`. On success, `A` has a fresh shared key and a KEM ciphertext `ct`. The KEM ciphertext encapsulates the key, not the message.
+
+3.  `A` encrypts the message with `key` using an [AEAD](../secret-key_cryptography/aead.md) such as XChaCha20-Poly1305, or [`crypto_secretbox_easy()`](../secret-key_cryptography/secretbox.md). For either of these two constructions, `A` can generate a fresh random 24-byte nonce with `randombytes_buf()`. `A` sends `ct`, the nonce, and the authenticated message ciphertext to `B`, but never sends `key`.
+
+4.  `B` calls `crypto_kem_dec(key, ct, sk)` to recover the same key and uses the matching decryption function with that key and nonce. If decapsulation or authenticated decryption fails, reject the message.
+
+For a two-way exchange, use [`crypto_kdf_derive_from_key()`](../key_derivation/README.md) with the shared secret as the master key.
+
+Both peers use the same context and assign a different subkey ID to each direction.
+
+Never reuse a nonce with the same encryption key.
+
+The X25519-only [key exchange API (`crypto_kx`)](../key_exchange/README.md), [`crypto_box`](../public-key_cryptography/authenticated_encryption.md), and [sealed boxes](../public-key_cryptography/sealed_boxes.md) are [classical cryptography](../classical_cryptography/README.md), not post-quantum alternatives to `crypto_kem`.
 
 ## How can I derive multiple keys from a single master key like what HKDF does?
 
@@ -127,74 +141,31 @@ Use the [key derivation API](../key_derivation/README.md).
 
 ## Do I need to add a signature to encrypted messages to detect if they have been tampered with?
 
-No, signatures are designed to allow non-secret data to be verified by many parties using a public key. For example, a signature can be used to verify the authenticity of a firmware update.
+No. An AEAD or `crypto_secretbox` already includes an authentication tag.
 
-When `A` encrypts a message for `B` using a shared secret key using `crypto_box()`, `crypto_secretbox()`, `crypto_seal()`, `crypto_secretstream()`, or `crypto_aead()`, an authentication tag is also computed and should be sent to `B` along with the encrypted payload.
+Decryption checks the tag and fails if the ciphertext has been modified.
 
-During the decryption process, the secret key is used to check that the authentication tag is valid for the given encrypted message. If that message has been modified, the tag will not be valid and decryption functions will return an error code. Knowing the secret key is required to create a valid tag, and therefore only `A` and `B` can create such a tag.
+With an AEAD, the tag also covers the associated data, such as an unencrypted message header.
 
-Also, if shared keys are computed using the key exchange API (`crypto_kx`), a valid tag for a message can only be created by the sender.
+A valid tag does not by itself identify the sender.
+
+Anyone with `B`’s public KEM key can encapsulate a fresh key and use it to send `B` a valid encrypted message.
+
+If `B` needs proof that `A` sent it, use a protocol that authenticates `A`, for example by verifying a signature with a trusted signing public key.
+
+This distinction also matters for [messages sent to multiple recipients](multiple_recipients.md).
 
 ## How can I sign and encrypt using the same key pair?
 
-First, read the previous section. In most cases, signing a message in addition to encrypting it is not required.
+Use separate key pairs. Generate a KEM key pair for encryption and a signing key pair for signatures.
 
-If you need to sign and encrypt a message, possibly for signatures to be publicly verified, consider using [signcryption](https://github.com/jedisct1/libsodium-signcryption).
+The keys have different formats and can then be rotated independently.
 
-Alternatively, signing key pairs can be [converted to X25519 key exchange key pairs](../advanced/ed25519-curve25519.md). This can be used to encrypt and sign independently.
+The [Ed25519 to X25519 conversion](../advanced/ed25519-curve25519.md) applies only to classical keys.
 
-However, this is not recommended and is usually not necessary. Prefer using distinct key pairs instead as this will always be safer.
+It does not produce a `crypto_kem` key pair.
 
-Remember that public keys for both operations are very small (only 32 bytes). Concatenating both produces an aggregate public key that is only 64 bytes long. For most applications, the overhead is negligible, and conversions are no longer required.
-
-On the sender side, `crypto_sign_seed_keypair()` and `crypto_kx_seed_keypair()` can derive specialized key pairs from the same 32-byte seed.
-
-If you really need to use the same key pair for both operations, Diffie-Hellman key exchange can be made over Edwards25519, the same group as the one used for signatures. Libsodium provides the `crypto_scalarmult_ed25519()` and `crypto_scalarmult_ed25519_base()` functions for scalar multiplication over Edwards25519.
-
-The following code illustrates how to do it:
-
-``` c
-unsigned char ed25519_pk[crypto_sign_PUBLICKEYBYTES];
-unsigned char ed25519_sk[crypto_sign_SECRETKEYBYTES];
-unsigned char ed25519_seed[crypto_sign_SEEDBYTES];
-unsigned char edwards25519_pk[crypto_scalarmult_ed25519_BYTES];
-unsigned char edwards25519_sk[crypto_scalarmult_ed25519_SCALARBYTES];
-unsigned char h[crypto_hash_sha512_BYTES];
-
-// create an Ed25519 keypair
-crypto_sign_keypair(ed25519_pk, ed25519_sk);
-
-// Extract the seed from the Ed25519 secret key
-crypto_sign_ed25519_sk_to_seed(ed25519_seed, ed25519_sk);
-
-// Ed25519 internally derives two values from the seed; this is how it does it.
-crypto_hash_sha512(h, ed25519_seed, sizeof ed25519_seed);
-
-// The first half of the output corresponds to the scalar.
-memcpy(edwards25519_sk, h, sizeof edwards25519_sk);
-
-// The Ed25519 public key is the Edwards25519 base point multiplied
-// by the scalar. We can copy ed25519_pk, or recompute it as follows:
-crypto_scalarmult_ed25519_base(edwards25519_pk, edwards25519_sk);
-
-// (edwards25519_pk, edwards25519_sk) can be used for Diffie-Hellman
-// using crypto_scalarmult_ed25519() if you like to. Do not forget to
-// hash the result in order to get a key suitable for encryption.
-```
-
-Finally, if, for some reason, you want to implement your own signcryption scheme:
-
-  - If public verifiability is not required, sign `(encryption_key || message)` first then encrypt `(recipient_id || signature || message)`.
-  - If public verifiability is required, encrypt `(sender_id || message)` then sign the ciphertext.
-  - If public verifiability is required, and the same message can be decrypted by multiple recipients, encrypt `(H(sender_id || message) || message)`, then sign the ciphertext.
-
-`sender_id` and `recipient_id` are public data that uniquely identify a party.
-
-Verify the metadata when opening a signed plus encrypted message.
-
-If this section looks complicated, ignore it, and use distinct keys for encryption and signing. This is easier and more secure. Furthermore, signing and encryption keys don’t necessarily have the same lifetime. It is common to frequently rotate encryption keys, while signing keys are long-term.
-
-Also keep in mind that with post-quantum schemes, key pairs for signature and encryption systems are completely different and incompatible. So, if only for future-proofing your applications and protocols, do not assume that a single key pair can be used for both operations.
+Libsodium’s [Ed25519 signatures](../public-key_cryptography/public-key_signatures.md) are also classical: using them alongside a hybrid KEM does not make the signatures post-quantum.
 
 ## How do I hide the length of a message?
 

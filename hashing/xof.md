@@ -76,8 +76,8 @@ XOFs can be used as:
 XOFs naturally support deriving multiple independent keys by squeezing repeatedly:
 
 ``` c
-unsigned char master_key[32];
-/* ... master_key is established via key exchange or similar ... */
+unsigned char master_key[crypto_kem_SHAREDSECRETBYTES];
+/* ... obtain master_key from crypto_kem_enc() or crypto_kem_dec() ... */
 
 crypto_xof_turboshake128_state state;
 crypto_xof_turboshake128_init(&state);
@@ -145,7 +145,7 @@ When you have a uniformly random key and need to derive multiple outputs, an XOF
 ``` c
 /* Instead of multiple HKDF-Expand calls with different info strings,
    just squeeze the outputs you need */
-unsigned char prk[32]; /* pseudorandom key from key exchange */
+unsigned char prk[crypto_kem_SHAREDSECRETBYTES]; /* shared secret from encapsulation or decapsulation */
 
 crypto_xof_turboshake128_state state;
 crypto_xof_turboshake128_init(&state);

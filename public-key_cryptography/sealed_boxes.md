@@ -1,5 +1,9 @@
 # Sealed boxes
 
+Sealed boxes use X25519 and are not post-quantum secure.
+
+To encrypt to a recipient in a new protocol, use [`crypto_kem` with authenticated encryption](key_encapsulation.md).
+
 ## Example
 
 ``` c

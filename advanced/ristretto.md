@@ -6,6 +6,8 @@ libsodium 1.0.18+ implements ristretto255: ristretto on top of the Curve25519 cu
 
 Compared to Curve25519 points encoded as their coordinates, ristretto makes it easier to safely implement protocols originally designed for prime-order groups.
 
+If the goal is to encrypt messages for a recipient rather than implement a protocol that requires prime-order group operations, use [`crypto_kem`](../public-key_cryptography/key_encapsulation.md) to establish a shared secret and [AEAD](../secret-key_cryptography/aead.md) or [`crypto_secretbox`](../secret-key_cryptography/secretbox.md) to encrypt the messages.
+
 ## Example
 
 Perform a secure two-party computation of `f(x) = p(x)^k`. `x` is the input sent to the second party by the first party after blinding it using a random invertible scalar `r`, and `k` is a secret key only known by the second party. `p(x)` is a hash-to-group function.
