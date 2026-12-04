@@ -189,6 +189,8 @@ crypto_pwhash_scryptsalsa208sha256_str(out, prehashed_password, 56, ...);
 crypto_pwhash_scryptsalsa208sha256_str_verify(str, prehashed_password, 56);
 ```
 
+scrypt remains suitable for password hashing in post-quantum applications. Resistance to offline guessing still depends on password entropy and the configured cost parameters.
+
 ## Algorithm details
 
   - [The scrypt Password-Based Key Derivation Function](https://www.rfc-editor.org/rfc/rfc7914.txt)

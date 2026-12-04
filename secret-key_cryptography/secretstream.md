@@ -375,3 +375,7 @@ main(void)
     return 0;
 }
 ```
+
+## Notes
+
+XChaCha20-Poly1305 stream encryption is expected to provide post-quantum protection with a securely established 256-bit secret key. For public-key encryption, X-Wing establishes that secret but does not authenticate the sender.

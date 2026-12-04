@@ -129,3 +129,5 @@ The original NaCl `crypto_secretbox` API is also supported, albeit not recommend
 `crypto_secretbox()` takes a pointer to 32 bytes before the message, and stores the ciphertext 16 bytes after the destination pointer, the first 16 bytes being overwritten with zeros. `crypto_secretbox_open()` takes a pointer to 16 bytes before the ciphertext and stores the message 32 bytes after the destination pointer, overwriting the first 32 bytes with zeros.
 
 The `_easy` and `_detached` APIs are faster and improve usability by not requiring padding, copying or tricky pointer arithmetic.
+
+XSalsa20-Poly1305 is expected to provide post-quantum protection with a securely established 256-bit secret key and no nonce reuse.

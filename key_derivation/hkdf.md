@@ -165,3 +165,5 @@ Therefore, the `SHA256` instantiation is generally recommended.
 ## Notes
 
 HKDF was added in libsodium version 1.0.19.
+
+HKDF is suitable for post-quantum key derivation when the input secret has sufficient entropy and is established securely against quantum adversaries. HKDF does not add entropy or repair a vulnerable key exchange.

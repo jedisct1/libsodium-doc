@@ -92,3 +92,5 @@ Unlike the high-level `crypto_kem_*()` API, this primitive does not combine ML-K
 If long-term interoperability is not required, prefer the high-level `crypto_kem_*()` API.
 
 These functions were introduced in libsodium 1.0.22.
+
+ML-KEM768 is a NIST-standardized post-quantum KEM. It establishes a shared secret but does not authenticate the sender.

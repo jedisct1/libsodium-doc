@@ -132,3 +132,5 @@ Anyone with the recipient’s public key can create a new encapsulation and a va
 If the application needs sender authentication, use a protocol with [signatures](public-key_signatures.md) or an authenticated key exchange.
 
 This API was introduced in libsodium 1.0.22.
+
+X-Wing is designed to provide post-quantum confidentiality through ML-KEM768.

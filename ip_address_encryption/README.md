@@ -442,6 +442,10 @@ Truncation is irreversible: once truncated, legitimate needs cannot be satisfied
 
 This API was introduced in libsodium 1.0.21.
 
+These symmetric constructions can be used in post-quantum designs, including the variants with 128-bit keys. The documented leakage of each variant still applies.
+
+The 32-byte keys in NDX and PFX do not imply 256-bit security.
+
 ## See also
 
   - [ipcrypt specification](https://ipcrypt-std.github.io/)

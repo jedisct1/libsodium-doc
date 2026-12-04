@@ -122,6 +122,8 @@ Note that the security of the cipher is reduced to the one of the hash function.
 
 Unless a cipher such as `AES` is a requirement, using a cipher with a longer nonce is easier and safer.
 
-## Note
+## Notes
 
 Please refer to the [main page on AEAD constructions](aead.md) for detailed information about the limitations of each construction.
+
+For post-quantum protection, use a securely established secret key and follow the chosen AEAD construction’s nonce and usage limits.

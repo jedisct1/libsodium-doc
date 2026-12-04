@@ -110,6 +110,8 @@ The `crypto_hash_sha3256_statebytes()` and `crypto_hash_sha3512_statebytes()` he
 
 These functions were introduced in libsodium 1.0.22.
 
+SHA-3 is suitable for post-quantum use. Choose the digest size based on your application’s collision and preimage resistance requirements.
+
 ## Constants
 
   - `crypto_hash_sha3256_BYTES`

@@ -26,3 +26,7 @@ They all share the same security properties when used properly, and are accessib
 The `crypto_aead_chacha20poly1305_*()` set of functions implements the original construction, the `crypto_aead_chacha20poly1305_ietf_*()` functions implement the IETF version, and the `crypto_aead_xchacha20poly1305_ietf_*()` functions implement the XChaCha20 variant.
 
 The constants are the same, except for the nonce size.
+
+## Notes
+
+All three variants are expected to provide post-quantum protection with a securely established 256-bit secret key and no nonce reuse.

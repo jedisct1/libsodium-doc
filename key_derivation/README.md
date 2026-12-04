@@ -132,3 +132,7 @@ crypto_aead_chacha20poly1305_encrypt(c, NULL, MESSAGE, MESSAGE_LEN,
                                      n + crypto_core_hchacha20_INPUTBYTES,
                                      k2);
 ```
+
+## Notes
+
+The symmetric `crypto_kdf` derivation is suitable for post-quantum use with a high-entropy 256-bit master key. It cannot make a weak or exposed master key secure.

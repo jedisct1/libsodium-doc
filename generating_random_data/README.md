@@ -57,6 +57,8 @@ The `randombytes_stir()` function reseeds the pseudo-random number generator if 
 
 If a non-default implementation is being used (see `randombytes_set_implementation()`), `randombytes_stir()` must be called by the child after a `fork()` call.
 
-## Note
+## Notes
 
 If this is used in an application inside a VM, and the VM is snapshotted and restored, then the above functions may produce the same output.
+
+ChaCha20-based `randombytes_buf_deterministic()` is expected to resist quantum prediction when its 256-bit seed is secret and uniformly random. A predictable seed does not produce secure randomness.

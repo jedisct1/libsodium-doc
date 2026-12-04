@@ -208,6 +208,8 @@ void crypto_auth_hmacsha512256_keygen(unsigned char k[crypto_auth_hmacsha512256_
 
   - Only use these functions for interoperability with 3rd party services. For everything else, you should probably use `crypto_auth()`/`crypto_auth_verify()` or `crypto_generichash_*()` instead.
 
+  - HMAC-SHA-2 is expected to provide post-quantum authentication with a securely established, high-entropy secret key and a sufficiently long tag.
+
 ## References
 
   - [When Messages are Keys: Is HMAC a dual-PRF?](https://eprint.iacr.org/2023/861.pdf) - M. Backendal, M. Bellare, Fl. Günther, M. Scarlata.

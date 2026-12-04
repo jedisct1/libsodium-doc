@@ -63,6 +63,8 @@ Alternatively, XSalsa20, a variant of Salsa20 with a longer nonce, can be used.
 
 The functions described above perform 20 rounds of Salsa20.
 
+Full-round Salsa20 is expected to provide post-quantum confidentiality with a securely established 256-bit secret key and no nonce reuse. Prefer it over the reduced-round variants.
+
 Faster, reduced-rounds versions are also available:
 
 ### Salsa20 reduced to 12 rounds

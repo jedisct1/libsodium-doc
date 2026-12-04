@@ -44,3 +44,7 @@ It is equivalent to calling `randombytes_buf()` but improves code clarity and ca
   - `crypto_stream_KEYBYTES`
   - `crypto_stream_NONCEBYTES`
   - `crypto_stream_PRIMITIVE`
+
+## Notes
+
+XSalsa20 is expected to provide post-quantum confidentiality with a securely established 256-bit secret key and no nonce reuse. It does not authenticate ciphertexts.

@@ -68,3 +68,7 @@ It is equivalent to calling `randombytes_buf()` but improves code clarity and ca
 ## Algorithm details
 
   - HMAC-SHA-512-256
+
+## Notes
+
+HMAC-SHA-512-256 is expected to provide post-quantum authentication with a securely established 256-bit secret key. Anyone who knows the key can create a valid tag.

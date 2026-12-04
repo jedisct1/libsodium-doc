@@ -192,6 +192,8 @@ Since version 1.0.15, libsodium’s default algorithm is Argon2id.
 
 Passwords should generally not be used for encryption. If that must be done, then read the AEADs section first.
 
+Argon2id remains suitable for password hashing in post-quantum applications. Resistance to offline guessing still depends on password entropy and the configured cost parameters.
+
 ## Algorithm details
 
   - [Argon2 v1.3](https://github.com/P-H-C/phc-winner-argon2/raw/master/argon2-specs.pdf)

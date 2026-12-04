@@ -146,3 +146,5 @@ With a key, the function can be used as a PRF.
 BLAKE2b’s salt and personalization parameters are accessible through the lower-level functions whose prototypes are defined in `crypto_generichash_blake2b.h`.
 
 BLAKE2b is not suitable for hashing passwords. For this purpose, use the `crypto_pwhash` API documented in the Password Hashing section.
+
+BLAKE2b is suitable for post-quantum use. Choose an output length that meets your application’s collision or preimage resistance requirements.

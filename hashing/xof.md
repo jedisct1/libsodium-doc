@@ -321,7 +321,7 @@ Security considerations:
 
 When using an XOF as a hash function (collision resistance matters), the output should be at least twice the security level. TurboSHAKE128 with a 32-byte output provides full 128-bit collision resistance. Shorter outputs reduce collision resistance proportionally: a 16-byte output only provides 64-bit collision resistance.
 
-When using an XOF for key derivation or as a PRF (preimage resistance matters), the output length doesn’t affect security as long as you’re using it correctly. TurboSHAKE128 provides 128-bit preimage resistance regardless of output length.
+For key derivation, choose an output length appropriate for the derived key. Both the input secret and the output length limit the security of that key.
 
 ``` c
 /* TurboSHAKE128 producing a 256-bit hash - full 128-bit security */
@@ -348,10 +348,7 @@ All four XOFs are based on the Keccak-p (SHA-3) permutation:
 | TurboSHAKE128 | 128-bit | 168 bytes | 12 |
 | TurboSHAKE256 | 256-bit | 136 bytes | 12 |
 
-The security level indicates resistance to generic attacks:
-
-  - 128-bit security: collision resistance up to 2^64 work, preimage resistance up to 2^128 work
-  - 256-bit security: collision resistance up to 2^128 work, preimage resistance up to 2^256 work
+The security column gives the classical security target with sufficiently long output. Shorter outputs reduce resistance to generic attacks.
 
 ## Notes
 
@@ -362,3 +359,5 @@ The state should not be used after the object has been squeezed unless it is rei
 These functions are deterministic: the same input always produces the same output. They are not suitable for password hashing. For that purpose, use the [password hashing](../password_hashing/README.md) API.
 
 These functions were introduced in libsodium 1.0.21.
+
+SHAKE and TurboSHAKE are suitable for post-quantum use. Choose the variant and output length based on the security requirements of your application.

@@ -85,3 +85,5 @@ The actual number of bytes written to `mac` is stored in `*maclen_p`; passing `N
 The nonce is 96 bits long. In order to prevent nonce reuse, if a key is being reused, it is recommended to increment the previous nonce instead of generating a random nonce for each message. To prevent nonce reuse in a client-server protocol, either use different keys for each direction, or make sure that a bit is masked in one direction, and set in the other.
 
 When using AES-GCM, it is also recommended to switch to a new key before reaching \~350 GB encrypted with the same key. If frequent rekeying is not an option, use (X)ChaCha20-Poly1305 instead.
+
+Precomputation does not change the post-quantum properties of [AES256-GCM](aes-256-gcm.md). The same key, nonce, and usage requirements apply.

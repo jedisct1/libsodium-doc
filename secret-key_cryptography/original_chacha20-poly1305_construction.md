@@ -157,6 +157,8 @@ In order to prevent nonce reuse, if a key is being reused, it is recommended to 
 
 To prevent nonce reuse in a client-server protocol, either use different keys for each direction, or make sure that a bit is masked in one direction, and set in the other.
 
+This construction is expected to provide post-quantum protection with a securely established 256-bit secret key and no nonce reuse.
+
 ## See also
 
   - [ChaCha20 and Poly1305 based Cipher Suites for TLS](https://datatracker.ietf.org/doc/html/draft-agl-tls-chacha20poly1305-04) - Specification of the original construction

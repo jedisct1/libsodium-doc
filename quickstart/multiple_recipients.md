@@ -37,3 +37,7 @@ Libsodium’s [Ed25519 signatures](../public-key_cryptography/public-key_signatu
 Sending one message to several recipients is not a group messaging protocol.
 
 For an ongoing conversation where members can join or leave, use a protocol designed to manage group membership and keys, such as [Messaging Layer Security (RFC 9420)](https://datatracker.ietf.org/doc/rfc9420/).
+
+## Notes
+
+X-Wing provides post-quantum key encapsulation for each recipient. The confidentiality of the payload also depends on the symmetric encryption and on keeping the content key secret.

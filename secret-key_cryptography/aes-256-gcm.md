@@ -222,3 +222,5 @@ Use the same context and distinct subkey IDs for client-to-server and server-to-
 If both directions must use the same key, reserve one nonce bit for the direction and use a counter for the remaining bits.
 
 When using AES-GCM, it is also recommended to switch to a new key before reaching \~ 350 GB encrypted with the same key. If frequent rekeying is not an option, use (X)ChaCha20-Poly1305 instead.
+
+AES256-GCM is expected to provide post-quantum protection with a securely established secret key, provided its nonce and usage limits are respected.

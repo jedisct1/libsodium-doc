@@ -160,3 +160,5 @@ It is equivalent to calling `randombytes_buf()` but improves code clarity and ca
 XChaCha20-Poly1305 was introduced in libsodium 1.0.12.
 
 Unlike other variants directly using the ChaCha20 cipher, generating a random nonce for each message is acceptable with this XChaCha20-based construction, provided that the output of the PRNG is indistinguishable from random data.
+
+XChaCha20-Poly1305 is expected to provide post-quantum protection with a securely established 256-bit secret key and no nonce reuse.

@@ -166,6 +166,7 @@ This is equivalent to calling `randombytes_buf()` but improves code clarity and 
   - Unlike AES-GCM and Salsa/ChaChaPoly1305, it is believed to be impractical to find multiple AEGIS keys that successfully decrypt a given `(ad, ciphertext, tag)` tuple (*receiver-binding* game). However, this security property doesn’t hold true any more if the associated data inputs can be freely chosen in addition to the keys (*FROB* security). If commitment to the associated data is necessary, set the `ad` parameter to the hash of the associated data, using a collision-resistant and preimage-resistant hash function.
   - AEGIS was added in libsodium version 1.0.19.
   - Libsodium only supports AEGIS with 256-bit authentication tags.
+  - AEGIS-128L is expected to provide post-quantum protection when used as documented. Under the [attack model described in RFC 10032](https://www.rfc-editor.org/rfc/rfc10032.html#section-9.3), an attacker with a quantum computer and classical access to the system gains no practical advantage in key recovery. Its 128-bit key is not a reason to switch to AEGIS-256 for post-quantum protection.
 
 ## See also
 

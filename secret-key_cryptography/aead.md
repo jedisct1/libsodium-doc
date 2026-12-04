@@ -178,6 +178,10 @@ or with other ciphers:
 
 This assumes that attackers don’t have control over associated data. If they do, associated data `ad` must be included in the input of the hash function as well: `H(key, nonce || ciphertext_tag || ad)`. In that case, as an optimization, `ad` can be left empty in the encryption and decryption functions.
 
+## Notes
+
+These symmetric constructions, including AEGIS-128L, are expected to provide post-quantum protection when used within their documented limits and with securely established secret keys.
+
 ## References
 
   - [Limits on Authenticated Encryption Use in TLS](https://eprint.iacr.org/2024/051.pdf) (Atul Luykx, Kenneth G. Paterson).
