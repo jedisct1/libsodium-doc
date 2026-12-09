@@ -101,10 +101,10 @@ SHA-2 is suitable for post-quantum use. Choose the digest size based on your app
 
 ## Constants
 
-  - `crypto_hash_sha256_BYTES`
-  - `crypto_hash_sha512_BYTES`
+- `crypto_hash_sha256_BYTES`
+- `crypto_hash_sha512_BYTES`
 
 ## Data types
 
-  - `crypto_hash_sha256_state`
-  - `crypto_hash_sha512_state`
+- `crypto_hash_sha256_state`
+- `crypto_hash_sha512_state`

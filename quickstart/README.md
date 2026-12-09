@@ -50,9 +50,9 @@ Use the [`crypto_generichash` API](../hashing/generic_hashing.md).
 
 A password has a couple of requirements to fulfill:
 
-  - It has to be reasonably short.
-  - It must be easy to type on any keyboard.
-  - Users may have to remember it.
+- It has to be reasonably short.
+- It must be easy to type on any keyboard.
+- Users may have to remember it.
 
 As a result, the number of possible passwords of a given size is fairly small. For the same size, the number of distinct passwords actually used is much smaller, and their distribution is skewed. Even if mitigations exist, guessing (brute-forcing) a password is often practical.
 
@@ -99,12 +99,12 @@ If you can already share a secret key securely, no key encapsulation is needed.
 
 ### If everything doesn’t fit in memory or is not available as a single chunk
 
-  - With libsodium 1.0.14 and beyond, use the [`crypto_secretstream` API](../secret-key_cryptography/secretstream.md).
-  - Otherwise, read the guidance on [encrypting a set of messages](../secret-key_cryptography/encrypted-messages.md).
+- With libsodium 1.0.14 and beyond, use the [`crypto_secretstream` API](../secret-key_cryptography/secretstream.md).
+- Otherwise, read the guidance on [encrypting a set of messages](../secret-key_cryptography/encrypted-messages.md).
 
 ## How do I safely store and later verify a password?
 
-  - Use the `crypto_pwhash_str()` and `crypto_pwhash_str_verify()` functions described in the [`password hashing guide`](../password_hashing/README.md).
+- Use the `crypto_pwhash_str()` and `crypto_pwhash_str_verify()` functions described in the [`password hashing guide`](../password_hashing/README.md).
 
 ## How do I encrypt a file using a password?
 
@@ -185,8 +185,8 @@ Performing the XOR operation once produces content that resembles random data, a
 
 This can be seen as a form of encryption. However,
 
-  - If an adversary replaces the ciphertext with null bytes, the original, complete sequence derived from the seed will be decrypted. This can have catastrophic implications with some (badly designed) protocols.
-  - More generally, anyone can modify the ciphertext without this being detected. Since a stream cipher is XOR’d with a message, targeted bits can be flipped. Knowing the secret key is not required.
+- If an adversary replaces the ciphertext with null bytes, the original, complete sequence derived from the seed will be decrypted. This can have catastrophic implications with some (badly designed) protocols.
+- More generally, anyone can modify the ciphertext without this being detected. Since a stream cipher is XOR’d with a message, targeted bits can be flipped. Knowing the secret key is not required.
 
 If a deterministic sequence must be derived from a seed (e.g. for unit testing), libsodium provides the `randombytes_buf_deterministic()` function.
 

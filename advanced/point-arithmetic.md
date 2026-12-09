@@ -242,12 +242,12 @@ The `crypto_core_ed25519_scalar_mul()` function stores `x * y (mod L)` into `z`.
 
 ## Constants
 
-  - `crypto_scalarmult_ed25519_BYTES`
-  - `crypto_scalarmult_ed25519_SCALARBYTES`
-  - `crypto_core_ed25519_BYTES`
-  - `crypto_core_ed25519_UNIFORMBYTES`
-  - `crypto_core_ed25519_SCALARBYTES`
-  - `crypto_core_ed25519_NONREDUCEDSCALARBYTES`
+- `crypto_scalarmult_ed25519_BYTES`
+- `crypto_scalarmult_ed25519_SCALARBYTES`
+- `crypto_core_ed25519_BYTES`
+- `crypto_core_ed25519_UNIFORMBYTES`
+- `crypto_core_ed25519_SCALARBYTES`
+- `crypto_core_ed25519_NONREDUCEDSCALARBYTES`
 
 ## Note
 

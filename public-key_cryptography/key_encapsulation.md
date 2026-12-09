@@ -118,12 +118,12 @@ For libsodium applications, it should be the default choice.
 
 ## Constants
 
-  - `crypto_kem_PUBLICKEYBYTES`
-  - `crypto_kem_SECRETKEYBYTES`
-  - `crypto_kem_CIPHERTEXTBYTES`
-  - `crypto_kem_SHAREDSECRETBYTES`
-  - `crypto_kem_SEEDBYTES`
-  - `crypto_kem_PRIMITIVE`
+- `crypto_kem_PUBLICKEYBYTES`
+- `crypto_kem_SECRETKEYBYTES`
+- `crypto_kem_CIPHERTEXTBYTES`
+- `crypto_kem_SHAREDSECRETBYTES`
+- `crypto_kem_SEEDBYTES`
+- `crypto_kem_PRIMITIVE`
 
 ## Notes
 

@@ -4,8 +4,8 @@ HKDF (HMAC-based Extract-and-Expand Key Derivation Function) is a key derivation
 
 It actually includes two operations:
 
-  - **extract:** this operation absorbs an arbitrarily-long sequence of bytes and outputs a fixed-size master key (also known as `PRK`), suitable for use with the second function (*expand*).
-  - **expand:** this operation generates a variable size subkey given a master key (also known as `PRK`) and a description of a key (or “context”) to derive from it. That operation can be repeated with different descriptions in order to derive as many keys as necessary.
+- **extract:** this operation absorbs an arbitrarily-long sequence of bytes and outputs a fixed-size master key (also known as `PRK`), suitable for use with the second function (*expand*).
+- **expand:** this operation generates a variable size subkey given a master key (also known as `PRK`) and a description of a key (or “context”) to derive from it. That operation can be repeated with different descriptions in order to derive as many keys as necessary.
 
 The latter can be used without the former, if a randomly sampled key of the right size is already available.
 
@@ -151,16 +151,16 @@ Therefore, the `SHA256` instantiation is generally recommended.
 
 ## Constants
 
-  - `crypto_kdf_hkdf_sha256_KEYBYTES`
-  - `crypto_kdf_hkdf_sha256_BYTES_MIN`
-  - `crypto_kdf_hkdf_sha256_BYTES_MAX`
-  - `crypto_kdf_hkdf_sha512_KEYBYTES`
-  - `crypto_kdf_hkdf_sha512_BYTES_MIN`
-  - `crypto_kdf_hkdf_sha512_BYTES_MAX`
+- `crypto_kdf_hkdf_sha256_KEYBYTES`
+- `crypto_kdf_hkdf_sha256_BYTES_MIN`
+- `crypto_kdf_hkdf_sha256_BYTES_MAX`
+- `crypto_kdf_hkdf_sha512_KEYBYTES`
+- `crypto_kdf_hkdf_sha512_BYTES_MIN`
+- `crypto_kdf_hkdf_sha512_BYTES_MAX`
 
 ## Algorithm details
 
-  - [RFC5869 - HMAC-based Extract-and-Expand Key Derivation Function](https://www.rfc-editor.org/rfc/rfc5869.html)
+- [RFC5869 - HMAC-based Extract-and-Expand Key Derivation Function](https://www.rfc-editor.org/rfc/rfc5869.html)
 
 ## Notes
 

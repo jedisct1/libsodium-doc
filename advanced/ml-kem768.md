@@ -79,11 +79,11 @@ It returns `0` on success and `-1` on failure.
 
 ## Constants
 
-  - `crypto_kem_mlkem768_PUBLICKEYBYTES`
-  - `crypto_kem_mlkem768_SECRETKEYBYTES`
-  - `crypto_kem_mlkem768_CIPHERTEXTBYTES`
-  - `crypto_kem_mlkem768_SHAREDSECRETBYTES`
-  - `crypto_kem_mlkem768_SEEDBYTES`
+- `crypto_kem_mlkem768_PUBLICKEYBYTES`
+- `crypto_kem_mlkem768_SECRETKEYBYTES`
+- `crypto_kem_mlkem768_CIPHERTEXTBYTES`
+- `crypto_kem_mlkem768_SHAREDSECRETBYTES`
+- `crypto_kem_mlkem768_SEEDBYTES`
 
 ## Notes
 

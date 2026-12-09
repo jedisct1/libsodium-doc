@@ -60,8 +60,8 @@ This API computes a fixed-length fingerprint for an arbitrarily long message.
 
 Sample use cases:
 
-  - File integrity checking
-  - Creating unique identifiers to index arbitrarily long data
+- File integrity checking
+- Creating unique identifiers to index arbitrarily long data
 
 ## Usage
 
@@ -120,16 +120,16 @@ The `crypto_generichash_keygen()` function creates a key `k` of the recommended 
 
 ## Constants
 
-  - `crypto_generichash_BYTES`
-  - `crypto_generichash_BYTES_MIN`
-  - `crypto_generichash_BYTES_MAX`
-  - `crypto_generichash_KEYBYTES`
-  - `crypto_generichash_KEYBYTES_MIN`
-  - `crypto_generichash_KEYBYTES_MAX`
+- `crypto_generichash_BYTES`
+- `crypto_generichash_BYTES_MIN`
+- `crypto_generichash_BYTES_MAX`
+- `crypto_generichash_KEYBYTES`
+- `crypto_generichash_KEYBYTES_MIN`
+- `crypto_generichash_KEYBYTES_MAX`
 
 ## Data types
 
-  - `crypto_generichash_state`
+- `crypto_generichash_state`
 
 ## Algorithm details
 

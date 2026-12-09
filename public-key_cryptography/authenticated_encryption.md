@@ -201,18 +201,18 @@ Like any secret key, a precomputed shared key should be wiped from memory (for e
 
 ## Constants
 
-  - `crypto_box_PUBLICKEYBYTES`
-  - `crypto_box_SECRETKEYBYTES`
-  - `crypto_box_MACBYTES`
-  - `crypto_box_NONCEBYTES`
-  - `crypto_box_SEEDBYTES`
-  - `crypto_box_BEFORENMBYTES`
+- `crypto_box_PUBLICKEYBYTES`
+- `crypto_box_SECRETKEYBYTES`
+- `crypto_box_MACBYTES`
+- `crypto_box_NONCEBYTES`
+- `crypto_box_SEEDBYTES`
+- `crypto_box_BEFORENMBYTES`
 
 ## Algorithm details
 
-  - Key exchange: X25519
-  - Encryption: XSalsa20
-  - Authentication: Poly1305
+- Key exchange: X25519
+- Encryption: XSalsa20
+- Authentication: Poly1305
 
 ## Notes
 

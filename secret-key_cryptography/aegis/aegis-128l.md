@@ -2,12 +2,12 @@
 
 AEGIS-128L is a modern AES-based cipher with unique properties making it easier and safer to use than common alternatives:
 
-  - 256-bit authentication tags, ensuring collision resistance within a given key; a tag can thus be used as a unique identifier for a message.
-  - It can safely encrypt a practically unlimited number of messages, without any practical limits on their lengths.
-  - It has a 128-bit nonce size, allowing random nonces to be safely used up to 2^48 messages for a single key.
-  - It has a better security margin than AES-GCM
-  - Leaking the state doesn’t leak the key
-  - It is assumed to be key-committing, preventing partitioning attacks affecting other ciphers when used with low-entropy keys such as passwords. Namely, it is difficult to find distinct keys and/or nonces that successfully verify the same `(ad, ciphertext, tag)` tuple.
+- 256-bit authentication tags, ensuring collision resistance within a given key; a tag can thus be used as a unique identifier for a message.
+- It can safely encrypt a practically unlimited number of messages, without any practical limits on their lengths.
+- It has a 128-bit nonce size, allowing random nonces to be safely used up to 2^48 messages for a single key.
+- It has a better security margin than AES-GCM
+- Leaking the state doesn’t leak the key
+- It is assumed to be key-committing, preventing partitioning attacks affecting other ciphers when used with low-entropy keys such as passwords. Namely, it is difficult to find distinct keys and/or nonces that successfully verify the same `(ad, ciphertext, tag)` tuple.
 
 AEGIS-128L is also extremely fast on recent CPUs with AES pipelines, with lower memory usage than AES-GCM.
 
@@ -153,23 +153,23 @@ This is equivalent to calling `randombytes_buf()` but improves code clarity and 
 
 ## Constants
 
-  - `crypto_aead_aegis128l_ABYTES`
-  - `crypto_aead_aegis128l_KEYBYTES`
-  - `crypto_aead_aegis128l_NPUBBYTES`
+- `crypto_aead_aegis128l_ABYTES`
+- `crypto_aead_aegis128l_KEYBYTES`
+- `crypto_aead_aegis128l_NPUBBYTES`
 
 ## Notes
 
-  - The key size is 128 bits (16 bytes), unlike all other ciphers in this library.
-  - Unique nonces are required for each message.
-  - AEGIS can also be used as a very fast MAC, by encrypting an empty message, and putting the actual message to be authenticated in the `ad` parameter, which can be up to 2^61 bytes long.
-  - However, it should *NOT* be used as a hash function. If the key is known, state collisions can be crafted.
-  - Unlike AES-GCM and Salsa/ChaChaPoly1305, it is believed to be impractical to find multiple AEGIS keys that successfully decrypt a given `(ad, ciphertext, tag)` tuple (*receiver-binding* game). However, this security property doesn’t hold true any more if the associated data inputs can be freely chosen in addition to the keys (*FROB* security). If commitment to the associated data is necessary, set the `ad` parameter to the hash of the associated data, using a collision-resistant and preimage-resistant hash function.
-  - AEGIS was added in libsodium version 1.0.19.
-  - Libsodium only supports AEGIS with 256-bit authentication tags.
-  - AEGIS-128L is expected to provide post-quantum protection when used as documented. Under the [attack model described in RFC 10032](https://www.rfc-editor.org/rfc/rfc10032.html#section-9.3), an attacker with a quantum computer and classical access to the system gains no practical advantage in key recovery. Its 128-bit key is not a reason to switch to AEGIS-256 for post-quantum protection.
+- The key size is 128 bits (16 bytes), unlike all other ciphers in this library.
+- Unique nonces are required for each message.
+- AEGIS can also be used as a very fast MAC, by encrypting an empty message, and putting the actual message to be authenticated in the `ad` parameter, which can be up to 2^61 bytes long.
+- However, it should *NOT* be used as a hash function. If the key is known, state collisions can be crafted.
+- Unlike AES-GCM and Salsa/ChaChaPoly1305, it is believed to be impractical to find multiple AEGIS keys that successfully decrypt a given `(ad, ciphertext, tag)` tuple (*receiver-binding* game). However, this security property doesn’t hold true any more if the associated data inputs can be freely chosen in addition to the keys (*FROB* security). If commitment to the associated data is necessary, set the `ad` parameter to the hash of the associated data, using a collision-resistant and preimage-resistant hash function.
+- AEGIS was added in libsodium version 1.0.19.
+- Libsodium only supports AEGIS with 256-bit authentication tags.
+- AEGIS-128L is expected to provide post-quantum protection when used as documented. Under the [attack model described in RFC 10032](https://www.rfc-editor.org/rfc/rfc10032.html#section-9.3), an attacker with a quantum computer and classical access to the system gains no practical advantage in key recovery. Its 128-bit key is not a reason to switch to AEGIS-256 for post-quantum protection.
 
 ## See also
 
-  - [RFC 10032: The AEGIS Authenticated Encryption Algorithms](https://www.rfc-editor.org/rfc/rfc10032.html) - AEGIS specification
-  - [Reference implementations](https://github.com/cfrg/draft-irtf-cfrg-aegis-aead/tree/main/reference-implementations)
-  - [libaegis](https://github.com/aegis-aead/libaegis) - A more extensive C library for AEGIS variants
+- [RFC 10032: The AEGIS Authenticated Encryption Algorithms](https://www.rfc-editor.org/rfc/rfc10032.html) - AEGIS specification
+- [Reference implementations](https://github.com/cfrg/draft-irtf-cfrg-aegis-aead/tree/main/reference-implementations)
+- [libaegis](https://github.com/aegis-aead/libaegis) - A more extensive C library for AEGIS variants

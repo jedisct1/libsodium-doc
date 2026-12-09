@@ -84,8 +84,8 @@ if (crypto_sign_final_verify(&state, sig, pk) != 0) {
 
 In this system, a signer generates a key pair consisting of:
 
-  - A secret key, which you can use to append a signature to any number of messages.
-  - A public key, which anybody can use to verify that the signature appended to a message was issued by the creator of the public key.
+- A secret key, which you can use to append a signature to any number of messages.
+- A public key, which anybody can use to verify that the signature appended to a message was issued by the creator of the public key.
 
 Verifiers need to already know and ultimately trust a public key before messages signed using it can be verified.
 
@@ -226,26 +226,26 @@ The `crypto_sign_ed25519_sk_to_pk()` function extracts the public key from the s
 
 ## Data structures
 
-  - `crypto_sign_state`, whose size can be retrieved using `crypto_sign_statebytes()`
+- `crypto_sign_state`, whose size can be retrieved using `crypto_sign_statebytes()`
 
 ## Constants
 
-  - `crypto_sign_PUBLICKEYBYTES`
-  - `crypto_sign_SECRETKEYBYTES`
-  - `crypto_sign_BYTES`
-  - `crypto_sign_SEEDBYTES`
+- `crypto_sign_PUBLICKEYBYTES`
+- `crypto_sign_SECRETKEYBYTES`
+- `crypto_sign_BYTES`
+- `crypto_sign_SEEDBYTES`
 
 ## Algorithm details
 
-  - Single-part signature: Ed25519
-  - Multi-part signature: Ed25519ph
+- Single-part signature: Ed25519
+- Multi-part signature: Ed25519ph
 
 ## References
 
-  - [Edwards-Curve Digital Signature Algorithm (EdDSA)](https://datatracker.ietf.org/doc/html/rfc8032)
-  - [The Provable Security of Ed25519: Theory and Practice](https://eprint.iacr.org/2020/823.pdf)
-  - [Seems Legit: Automated Analysis of Subtle Attacks on Protocols that Use Signatures](https://eprint.iacr.org/2019/779.pdf)
-  - [Taming the many EdDSAs](https://eprint.iacr.org/2020/1244.pdf)
+- [Edwards-Curve Digital Signature Algorithm (EdDSA)](https://datatracker.ietf.org/doc/html/rfc8032)
+- [The Provable Security of Ed25519: Theory and Practice](https://eprint.iacr.org/2020/823.pdf)
+- [Seems Legit: Automated Analysis of Subtle Attacks on Protocols that Use Signatures](https://eprint.iacr.org/2019/779.pdf)
+- [Taming the many EdDSAs](https://eprint.iacr.org/2020/1244.pdf)
 
 ## Notes
 

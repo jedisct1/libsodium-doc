@@ -68,11 +68,11 @@ If more convenient, it is also fine to use a single global context for a whole a
 
 Constants:
 
-  - `crypto_kdf_PRIMITIVE`
-  - `crypto_kdf_BYTES_MIN`
-  - `crypto_kdf_BYTES_MAX`
-  - `crypto_kdf_CONTEXTBYTES`
-  - `crypto_kdf_KEYBYTES`
+- `crypto_kdf_PRIMITIVE`
+- `crypto_kdf_BYTES_MIN`
+- `crypto_kdf_BYTES_MAX`
+- `crypto_kdf_CONTEXTBYTES`
+- `crypto_kdf_KEYBYTES`
 
 Algorithm details:
 

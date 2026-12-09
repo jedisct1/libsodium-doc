@@ -66,10 +66,10 @@ XORs `length` bytes from `bytes` into the state starting at byte position `offse
 
 Parameters:
 
-  - `state`: pointer to the state
-  - `bytes`: input data to absorb
-  - `offset`: byte offset within the state (0-199)
-  - `length`: number of bytes to XOR
+- `state`: pointer to the state
+- `bytes`: input data to absorb
+- `offset`: byte offset within the state (0-199)
+- `length`: number of bytes to XOR
 
 The offset and length must satisfy `offset + length <= 200`. This function does not apply the permutation; call `permute_24()` or `permute_12()` after absorbing a block.
 
@@ -85,10 +85,10 @@ Extracts `length` bytes from the state starting at byte position `offset` into `
 
 Parameters:
 
-  - `state`: pointer to the state (not modified)
-  - `bytes`: output buffer
-  - `offset`: byte offset within the state (0-199)
-  - `length`: number of bytes to extract
+- `state`: pointer to the state (not modified)
+- `bytes`: output buffer
+- `offset`: byte offset within the state (0-199)
+- `length`: number of bytes to extract
 
 The offset and length must satisfy `offset + length <= 200`. This function does not apply the permutation; call `permute_24()` or `permute_12()` to generate additional output.
 
@@ -128,8 +128,8 @@ void squeeze_block(crypto_core_keccak1600_state *state,
 
 The rate depends on the desired security level:
 
-  - 168 bytes for 128-bit security (SHAKE128, TurboSHAKE128)
-  - 136 bytes for 256-bit security (SHAKE256, TurboSHAKE256)
+- 168 bytes for 128-bit security (SHAKE128, TurboSHAKE128)
+- 136 bytes for 256-bit security (SHAKE256, TurboSHAKE256)
 
 ## Notes
 
@@ -137,8 +137,8 @@ This is a low-level primitive with no built-in padding or domain separation. App
 
 For standard XOF functionality with proper padding and domain separation, use the high-level API:
 
-  - `crypto_xof_shake128()` / `crypto_xof_shake256()`
-  - `crypto_xof_turboshake128()` / `crypto_xof_turboshake256()`
+- `crypto_xof_shake128()` / `crypto_xof_shake256()`
+- `crypto_xof_turboshake128()` / `crypto_xof_turboshake256()`
 
 The state type uses an opaque structure to provide type safety. The state must be declared as `crypto_core_keccak1600_state`, not allocated manually using the size from `crypto_core_keccak1600_statebytes()`.
 

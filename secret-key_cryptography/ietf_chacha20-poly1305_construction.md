@@ -142,16 +142,16 @@ It is equivalent to calling `randombytes_buf()` but improves code clarity and ca
 
 ## Constants
 
-  - `crypto_aead_chacha20poly1305_IETF_ABYTES`
-  - `crypto_aead_chacha20poly1305_IETF_KEYBYTES`
-  - `crypto_aead_chacha20poly1305_IETF_NPUBBYTES`
+- `crypto_aead_chacha20poly1305_IETF_ABYTES`
+- `crypto_aead_chacha20poly1305_IETF_KEYBYTES`
+- `crypto_aead_chacha20poly1305_IETF_NPUBBYTES`
 
 On earlier versions, use `crypto_aead_chacha20poly1305_KEYBYTES` and `crypto_aead_chacha20poly1305_NPUBBYTES` - The nonce size is the only constant that differs between the original variant and the IETF variant.
 
 ## Algorithm details
 
-  - Encryption: ChaCha20 stream cipher
-  - Authentication: Poly1305 MAC
+- Encryption: ChaCha20 stream cipher
+- Authentication: Poly1305 MAC
 
 ## Notes
 
@@ -163,4 +163,4 @@ This construction is expected to provide post-quantum protection with a securely
 
 ## See also
 
-  - [ChaCha20 and Poly1305 for IETF protocols](https://datatracker.ietf.org/doc/html/rfc7539) - Specification of the IETF variant
+- [ChaCha20 and Poly1305 for IETF protocols](https://datatracker.ietf.org/doc/html/rfc7539) - Specification of the IETF variant

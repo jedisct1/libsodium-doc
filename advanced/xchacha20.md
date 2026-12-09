@@ -52,8 +52,8 @@ It is equivalent to calling `randombytes_buf()` but improves code clarity and ca
 
 ## Constants
 
-  - `crypto_stream_xchacha20_KEYBYTES`
-  - `crypto_stream_xchacha20_NONCEBYTES`
+- `crypto_stream_xchacha20_KEYBYTES`
+- `crypto_stream_xchacha20_NONCEBYTES`
 
 ## Notes
 

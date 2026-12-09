@@ -146,14 +146,14 @@ It is equivalent to calling `randombytes_buf()` but improves code clarity and ca
 
 ## Constants
 
-  - `crypto_aead_xchacha20poly1305_ietf_KEYBYTES`
-  - `crypto_aead_xchacha20poly1305_ietf_NPUBBYTES`
-  - `crypto_aead_xchacha20poly1305_ietf_ABYTES`
+- `crypto_aead_xchacha20poly1305_ietf_KEYBYTES`
+- `crypto_aead_xchacha20poly1305_ietf_NPUBBYTES`
+- `crypto_aead_xchacha20poly1305_ietf_ABYTES`
 
 ## Algorithm details
 
-  - Encryption: XChaCha20 stream cipher
-  - Authentication: Poly1305 MAC
+- Encryption: XChaCha20 stream cipher
+- Authentication: Poly1305 MAC
 
 ## Notes
 

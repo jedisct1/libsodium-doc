@@ -41,9 +41,9 @@ It is equivalent to calling `randombytes_buf()` but improves code clarity and ca
 
 ## Constants
 
-  - `crypto_stream_KEYBYTES`
-  - `crypto_stream_NONCEBYTES`
-  - `crypto_stream_PRIMITIVE`
+- `crypto_stream_KEYBYTES`
+- `crypto_stream_NONCEBYTES`
+- `crypto_stream_PRIMITIVE`
 
 ## Notes
 

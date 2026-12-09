@@ -190,12 +190,12 @@ The `crypto_core_ristretto255_scalar_mul()` function stores `x * y (mod L)` into
 
 ## Constants
 
-  - `crypto_scalarmult_ristretto255_BYTES`
-  - `crypto_scalarmult_ristretto255_SCALARBYTES`
-  - `crypto_core_ristretto255_BYTES`
-  - `crypto_core_ristretto255_HASHBYTES`
-  - `crypto_core_ristretto255_SCALARBYTES`
-  - `crypto_core_ristretto255_NONREDUCEDSCALARBYTES`
+- `crypto_scalarmult_ristretto255_BYTES`
+- `crypto_scalarmult_ristretto255_SCALARBYTES`
+- `crypto_core_ristretto255_BYTES`
+- `crypto_core_ristretto255_HASHBYTES`
+- `crypto_core_ristretto255_SCALARBYTES`
+- `crypto_core_ristretto255_NONREDUCEDSCALARBYTES`
 
 ## Notes
 
@@ -219,9 +219,9 @@ if ((s[31] & 0x80) != 0) {
 
 ## Algorithms
 
-  - `ristretto255`
+- `ristretto255`
 
 ## References
 
-  - [Ristretto](https://ristretto.group)
-  - [Decaf: Eliminating cofactors through point compression](https://eprint.iacr.org/2015/673.pdf)
+- [Ristretto](https://ristretto.group)
+- [Decaf: Eliminating cofactors through point compression](https://eprint.iacr.org/2015/673.pdf)

@@ -64,7 +64,7 @@ This function doesn’t require passing the public key of the sender as the ciph
 
 ## Constants
 
-  - `crypto_box_SEALBYTES`
+- `crypto_box_SEALBYTES`
 
 ## Algorithm details
 

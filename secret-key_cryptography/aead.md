@@ -2,8 +2,8 @@
 
 This operation:
 
-  - Encrypts a message with a key and a nonce to keep it confidential
-  - Computes an authentication tag. This tag is used to make sure that the message, as well as optional, non-confidential (non-encrypted) data, haven’t been tampered with.
+- Encrypts a message with a key and a nonce to keep it confidential
+- Computes an authentication tag. This tag is used to make sure that the message, as well as optional, non-confidential (non-encrypted) data, haven’t been tampered with.
 
 A typical use case for additional data is to authenticate protocol-specific metadata about the message, such as its length and encoding.
 
@@ -50,9 +50,9 @@ Although periodic rekeying remains highly recommended, online protocols leveragi
 
 In spite of these limits, applications must enforce a limit on the maximum size of a ciphertext to decrypt. Very large messages should be split into multiple chunks instead of being encrypted as a single ciphertext:
 
-  - This keeps memory usage in control,
-  - A corrupted chunk can be immediately detected before the whole ciphertext is received,
-  - Large messages provide more wiggle room for attacks.
+- This keeps memory usage in control,
+- A corrupted chunk can be immediately detected before the whole ciphertext is received,
+- Large messages provide more wiggle room for attacks.
 
 Applications are also encouraged to limit the number of attempts an adversary can make, for example by closing a session after a large number of decryption failures.
 
@@ -64,7 +64,7 @@ These are single-key limits. Deployments using multiple keys, including deployme
 
 Note that the latter is not a practical concern due to application limits, noisiness, storage and bandwidth requirements. The maximum number of encryptions is the most important criterion for selecting a secure primitive.
 
-  - For 16 KB long messages:
+- For 16 KB long messages:
 
 | Construction | Max number of encryptions | Max total number of forgery attempts |
 | :-- | :-- | :-- |
@@ -73,7 +73,7 @@ Note that the latter is not a practical concern due to application limits, noisi
 | AES256-GCM | \~ 2^38 | 2^64 |
 | All ChaCha20-Poly1305 variants | 2^48 | \~ 2^61 |
 
-  - For 1 MB long messages:
+- For 1 MB long messages:
 
 | Construction | Max number of encryptions | Max total number of forgery attempts |
 | :-- | :-- | :-- |
@@ -82,7 +82,7 @@ Note that the latter is not a practical concern due to application limits, noisi
 | AES256-GCM | \~ 2^32 | 2^64 |
 | All ChaCha20-Poly1305 variants | 2^48 | \~ 2^55 |
 
-  - For 1 GB long messages:
+- For 1 GB long messages:
 
 | Construction | Max number of encryptions | Max total number of forgery attempts |
 | :-- | :-- | :-- |
@@ -91,7 +91,7 @@ Note that the latter is not a practical concern due to application limits, noisi
 | AES256-GCM | \~ 2^22 | 2^64 |
 | All ChaCha20-Poly1305 variants | 2^48 | \~ 2^45 |
 
-  - For 64 GB long messages:
+- For 64 GB long messages:
 
 | Construction | Max number of encryptions | Max total number of forgery attempts |
 | :-- | :-- | :-- |
@@ -169,12 +169,12 @@ Still, it may be an issue if an attacker has the ability to force a recipient to
 
 If that turns out to be a concern, the following can be done:
 
-  - Use the AEGIS ciphers, that, under common scenarios, are assumed to be safe against these attacks.
+- Use the AEGIS ciphers, that, under common scenarios, are assumed to be safe against these attacks.
 
 or with other ciphers:
 
-  - Prepend `H(key, nonce || ciphertext_tag)` to the ciphertext
-  - Verify this prior to decryption. This can be done with `crypto_auth()` and `crypto_auth_verify()`.
+- Prepend `H(key, nonce || ciphertext_tag)` to the ciphertext
+- Verify this prior to decryption. This can be done with `crypto_auth()` and `crypto_auth_verify()`.
 
 This assumes that attackers don’t have control over associated data. If they do, associated data `ad` must be included in the input of the hash function as well: `H(key, nonce || ciphertext_tag || ad)`. In that case, as an optimization, `ad` can be left empty in the encryption and decryption functions.
 
@@ -184,6 +184,6 @@ These symmetric constructions, including AEGIS-128L, are expected to provide pos
 
 ## References
 
-  - [Limits on Authenticated Encryption Use in TLS](https://eprint.iacr.org/2024/051.pdf) (Atul Luykx, Kenneth G. Paterson).
-  - [Usage Limits on AEAD Algorithms](https://datatracker.ietf.org/doc/draft-irtf-cfrg-aead-limits/)
-  - [Collision Attacks on Galois/Counter Mode (GCM)](https://eprint.iacr.org/2024/1111.pdf)
+- [Limits on Authenticated Encryption Use in TLS](https://eprint.iacr.org/2024/051.pdf) (Atul Luykx, Kenneth G. Paterson).
+- [Usage Limits on AEAD Algorithms](https://datatracker.ietf.org/doc/draft-irtf-cfrg-aead-limits/)
+- [Collision Attacks on Galois/Counter Mode (GCM)](https://eprint.iacr.org/2024/1111.pdf)

@@ -66,10 +66,10 @@ char *sodium_bin2base64(char * const b64, const size_t b64_maxlen,
 
 The `sodium_bin2base64()` function encodes `bin` as a Base64 string. `variant` must be one of:
 
-  - `sodium_base64_VARIANT_ORIGINAL`
-  - `sodium_base64_VARIANT_ORIGINAL_NO_PADDING`
-  - `sodium_base64_VARIANT_URLSAFE`
-  - `sodium_base64_VARIANT_URLSAFE_NO_PADDING`
+- `sodium_base64_VARIANT_ORIGINAL`
+- `sodium_base64_VARIANT_ORIGINAL_NO_PADDING`
+- `sodium_base64_VARIANT_URLSAFE`
+- `sodium_base64_VARIANT_URLSAFE_NO_PADDING`
 
 None of these Base64 variants provides any form of encryption; just like hex encoding, anyone can decode them.
 
@@ -138,9 +138,9 @@ int sodium_compare(const void * const b1_, const void * const b2_, size_t len);
 
 Given `b1_` and `b2_`, two `len` bytes numbers encoded in little-endian format, this function returns:
 
-  - `-1` if `b1_` is less than `b2_`
-  - `0` if `b1_` equals `b2_`
-  - `1` if `b1_` is greater than `b2_`
+- `-1` if `b1_` is less than `b2_`
+- `0` if `b1_` equals `b2_`
+- `1` if `b1_` is greater than `b2_`
 
 The comparison is done in constant time for a given length.
 

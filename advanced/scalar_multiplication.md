@@ -111,8 +111,8 @@ crypto_generichash_final(&h, session_keypair_by_client, sizeof session_keypair_b
 
 ## Constants
 
-  - `crypto_scalarmult_BYTES`
-  - `crypto_scalarmult_SCALARBYTES`
+- `crypto_scalarmult_BYTES`
+- `crypto_scalarmult_SCALARBYTES`
 
 ## Notes
 
@@ -122,4 +122,4 @@ As X25519 encodes a field element that is always smaller than 2^255, the top bit
 
 ## Algorithm
 
-  - X25519 (ECDH over Curve25519) - [RFC 7748](https://www.rfc-editor.org/rfc/rfc7748.txt)
+- X25519 (ECDH over Curve25519) - [RFC 7748](https://www.rfc-editor.org/rfc/rfc7748.txt)

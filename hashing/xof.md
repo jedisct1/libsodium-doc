@@ -6,8 +6,8 @@ Unlike a hash function where the output size is fixed, an XOF can produce output
 
 libsodium provides two families of XOFs:
 
-  - SHAKE: NIST-standardized XOFs from [FIPS 202](https://csrc.nist.gov/pubs/fips/202/final)
-  - TurboSHAKE: Faster variants using reduced-round Keccak, standardized in [RFC 9861](https://www.rfc-editor.org/rfc/rfc9861.html)
+- SHAKE: NIST-standardized XOFs from [FIPS 202](https://csrc.nist.gov/pubs/fips/202/final)
+- TurboSHAKE: Faster variants using reduced-round Keccak, standardized in [RFC 9861](https://www.rfc-editor.org/rfc/rfc9861.html)
 
 ## Single-part example
 
@@ -64,10 +64,10 @@ crypto_xof_turboshake128_squeeze(&state, key3, sizeof key3);
 
 XOFs can be used as:
 
-  - Hash functions: producing fixed-length digests
-  - Key derivation functions: deriving multiple keys from a seed
-  - Deterministic random generators: expanding a seed into arbitrary-length output
-  - Domain-separated hashing: using custom domain separators
+- Hash functions: producing fixed-length digests
+- Key derivation functions: deriving multiple keys from a seed
+- Deterministic random generators: expanding a seed into arbitrary-length output
+- Domain-separated hashing: using custom domain separators
 
 ## Real-world use cases
 
@@ -210,17 +210,17 @@ Calling `crypto_xof_shake256_init()` is equivalent to calling `crypto_xof_shake2
 
 ### Constants
 
-  - `crypto_xof_shake256_BLOCKBYTES` (136)
-  - `crypto_xof_shake256_STATEBYTES` (256)
-  - `crypto_xof_shake256_DOMAIN_STANDARD` (0x1F): the domain separator used by `crypto_xof_shake256_init()`
-  - `crypto_xof_shake128_BLOCKBYTES` (168)
-  - `crypto_xof_shake128_STATEBYTES` (256)
-  - `crypto_xof_shake128_DOMAIN_STANDARD` (0x1F): the domain separator used by `crypto_xof_shake128_init()`
+- `crypto_xof_shake256_BLOCKBYTES` (136)
+- `crypto_xof_shake256_STATEBYTES` (256)
+- `crypto_xof_shake256_DOMAIN_STANDARD` (0x1F): the domain separator used by `crypto_xof_shake256_init()`
+- `crypto_xof_shake128_BLOCKBYTES` (168)
+- `crypto_xof_shake128_STATEBYTES` (256)
+- `crypto_xof_shake128_DOMAIN_STANDARD` (0x1F): the domain separator used by `crypto_xof_shake128_init()`
 
 ### Data types
 
-  - `crypto_xof_shake256_state`
-  - `crypto_xof_shake128_state`
+- `crypto_xof_shake256_state`
+- `crypto_xof_shake128_state`
 
 ## TurboSHAKE
 
@@ -289,31 +289,31 @@ Calling `crypto_xof_turboshake256_init()` is equivalent to calling `crypto_xof_t
 
 ### Constants
 
-  - `crypto_xof_turboshake256_BLOCKBYTES` (136)
-  - `crypto_xof_turboshake256_STATEBYTES` (256)
-  - `crypto_xof_turboshake256_DOMAIN_STANDARD` (0x1F): the domain separator used by `crypto_xof_turboshake256_init()`
-  - `crypto_xof_turboshake128_BLOCKBYTES` (168)
-  - `crypto_xof_turboshake128_STATEBYTES` (256)
-  - `crypto_xof_turboshake128_DOMAIN_STANDARD` (0x1F): the domain separator used by `crypto_xof_turboshake128_init()`
+- `crypto_xof_turboshake256_BLOCKBYTES` (136)
+- `crypto_xof_turboshake256_STATEBYTES` (256)
+- `crypto_xof_turboshake256_DOMAIN_STANDARD` (0x1F): the domain separator used by `crypto_xof_turboshake256_init()`
+- `crypto_xof_turboshake128_BLOCKBYTES` (168)
+- `crypto_xof_turboshake128_STATEBYTES` (256)
+- `crypto_xof_turboshake128_DOMAIN_STANDARD` (0x1F): the domain separator used by `crypto_xof_turboshake128_init()`
 
 ### Data types
 
-  - `crypto_xof_turboshake256_state`
-  - `crypto_xof_turboshake128_state`
+- `crypto_xof_turboshake256_state`
+- `crypto_xof_turboshake128_state`
 
 ## Which variant to use
 
 TurboSHAKE128 is the recommended choice for most applications. It offers:
 
-  - Great performance (\~2x faster than SHAKE)
-  - 128-bit security, which is more than sufficient for virtually all use cases
-  - Built-in domain separation support
-  - Standardized in RFC 9861
+- Great performance (\~2x faster than SHAKE)
+- 128-bit security, which is more than sufficient for virtually all use cases
+- Built-in domain separation support
+- Standardized in RFC 9861
 
 Use a different variant only if you have specific requirements:
 
-  - SHAKE256 or TurboSHAKE256: When you need 256-bit collision resistance
-  - SHAKE128/SHAKE256: When NIST FIPS 202 compliance is mandated
+- SHAKE256 or TurboSHAKE256: When you need 256-bit collision resistance
+- SHAKE128/SHAKE256: When NIST FIPS 202 compliance is mandated
 
 The “128” and “256” in the names refer to security levels, not output sizes. All variants can produce output of any length.
 

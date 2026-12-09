@@ -6,15 +6,15 @@ Unlike truncation (which irreversibly destroys data) or hashing (which prevents 
 
 ## Use cases
 
-  - Privacy-preserving logs: Encrypt IP addresses in web server access logs, DNS query logs, or application logs while retaining the ability to decrypt when needed.
+- Privacy-preserving logs: Encrypt IP addresses in web server access logs, DNS query logs, or application logs while retaining the ability to decrypt when needed.
 
-  - Rate limiting and abuse detection: Count requests per client, detect brute-force attempts, or implement request throttling using deterministic encryption.
+- Rate limiting and abuse detection: Count requests per client, detect brute-force attempts, or implement request throttling using deterministic encryption.
 
-  - Analytics without exposure: Count unique visitors, analyze geographic traffic patterns, or build user behavior analytics without revealing actual addresses.
+- Analytics without exposure: Count unique visitors, analyze geographic traffic patterns, or build user behavior analytics without revealing actual addresses.
 
-  - Data sharing: Share network data with security researchers, cloud providers, or partner organizations without exposing actual client addresses.
+- Data sharing: Share network data with security researchers, cloud providers, or partner organizations without exposing actual client addresses.
 
-  - Database storage: Store encrypted IP addresses in databases with indexes on the encrypted values (deterministic mode). Query, group, and sort by client without exposing actual addresses.
+- Database storage: Store encrypted IP addresses in databases with indexes on the encrypted values (deterministic mode). Query, group, and sort by client without exposing actual addresses.
 
 ## Variants
 
@@ -41,8 +41,8 @@ Use PFX mode for network analysis applications: DDoS research, traffic studies, 
 
 All variants operate on 16-byte values. IPv4 addresses are represented as IPv4-mapped IPv6 addresses:
 
-  - IPv6: Used directly (16 bytes in network byte order)
-  - IPv4: Encoded as `::ffff:a.b.c.d` (10 zero bytes, `0xff 0xff`, then 4 IPv4 bytes)
+- IPv6: Used directly (16 bytes in network byte order)
+- IPv4: Encoded as `::ffff:a.b.c.d` (10 zero bytes, `0xff 0xff`, then 4 IPv4 bytes)
 
 For example, `192.0.2.1` is represented as:
 
@@ -149,9 +149,9 @@ int main(void)
 
 Use deterministic encryption when:
 
-  - You need to identify duplicate addresses (rate limiting, deduplication)
-  - Format preservation matters (output is also a valid IP representation)
-  - Storage space is constrained
+- You need to identify duplicate addresses (rate limiting, deduplication)
+- Format preservation matters (output is also a valid IP representation)
+- Storage space is constrained
 
 The trade-off is that identical addresses produce identical ciphertexts, allowing correlation analysis. An attacker who knows a specific address was encrypted can verify this by encrypting it with a guessed key.
 
@@ -209,9 +209,9 @@ sodium_bin2ip(ip_str, sizeof ip_str, decrypted);  /* "192.0.2.1" */
 
 Use ND encryption when:
 
-  - Preventing correlation analysis is important
-  - 24-byte output is acceptable
-  - You’ll perform fewer than \~4 billion encryptions with the same key (birthday bound on 64-bit tweaks)
+- Preventing correlation analysis is important
+- 24-byte output is acceptable
+- You’ll perform fewer than \~4 billion encryptions with the same key (birthday bound on 64-bit tweaks)
 
 ## Extended non-deterministic encryption (NDX)
 
@@ -267,9 +267,9 @@ sodium_bin2ip(ip_str, sizeof ip_str, decrypted);  /* "2001:db8::1" */
 
 Use NDX encryption when:
 
-  - Maximum security is required
-  - 32-byte output is acceptable
-  - You want practically unlimited encryptions per key (\~2^64 birthday bound)
+- Maximum security is required
+- 32-byte output is acceptable
+- You want practically unlimited encryptions per key (\~2^64 birthday bound)
 
 ## Prefix-preserving encryption (PFX)
 
@@ -331,15 +331,15 @@ printf("10.0.0.100 -> %s\n", ip_str);  /* e.g., "79.55.98.127" - same /24 */
 
 Use PFX encryption when you need to preserve network relationships for analysis while protecting individual addresses:
 
-  - Network research: Share measurement data with collaborators while preserving routing paths, AS relationships, and network topology. Researchers can study BGP behavior or CDN architectures without exposing actual network identities.
+- Network research: Share measurement data with collaborators while preserving routing paths, AS relationships, and network topology. Researchers can study BGP behavior or CDN architectures without exposing actual network identities.
 
-  - DDoS attack analysis: Identify whether attacks originate from the same /24 or /16 block, spot botnet clustering patterns, and share attack data with other organizations for collaborative defense.
+- DDoS attack analysis: Identify whether attacks originate from the same /24 or /16 block, spot botnet clustering patterns, and share attack data with other organizations for collaborative defense.
 
-  - PCAP and NetFlow anonymization: Anonymize packet captures and flow records while enabling analysis of traffic patterns between subnets.
+- PCAP and NetFlow anonymization: Anonymize packet captures and flow records while enabling analysis of traffic patterns between subnets.
 
-  - Traffic analysis: Analyze customer traffic patterns, peering relationships, and routing efficiency without exposing actual networks.
+- Traffic analysis: Analyze customer traffic patterns, peering relationships, and routing efficiency without exposing actual networks.
 
-  - Multi-organization threat intelligence: Share network-level threat indicators with industry partners using the same key, enabling correlation across collective infrastructure.
+- Multi-organization threat intelligence: Share network-level threat indicators with industry partners using the same key, enabling correlation across collective infrastructure.
 
 ### Example: Analyzing attack origins by subnet
 
@@ -372,18 +372,18 @@ void analyze_attack_sources(const char source_ips, size_t count,
 
 PFX mode reveals network topology: addresses in the same subnet produce ciphertexts in a corresponding (encrypted) subnet. This is intentional and useful for the above applications, but means an observer can learn:
 
-  - Which addresses share a common prefix (are in the same network)
-  - The hierarchical relationship between addresses
-  - Approximate network sizes
+- Which addresses share a common prefix (are in the same network)
+- The hierarchical relationship between addresses
+- Approximate network sizes
 
 If hiding network relationships is required, use deterministic or non-deterministic modes instead.
 
 ## Algorithm details
 
-  - Deterministic: Single-block AES-128
-  - ND: KIASU-BC (tweakable AES-128 with 64-bit tweak)
-  - NDX: AES-XTS (IEEE 1619-2007) with 128-bit tweak
-  - PFX: Bit-by-bit format-preserving encryption using XOR of two AES-128 permutations
+- Deterministic: Single-block AES-128
+- ND: KIASU-BC (tweakable AES-128 with 64-bit tweak)
+- NDX: AES-XTS (IEEE 1619-2007) with 128-bit tweak
+- PFX: Bit-by-bit format-preserving encryption using XOR of two AES-128 permutations
 
 All implementations use hardware acceleration when available (AES-NI on x86-64, ARM Crypto extensions on ARM).
 
@@ -391,25 +391,25 @@ All implementations use hardware acceleration when available (AES-NI on x86-64, 
 
 What ipcrypt protects against:
 
-  - Unauthorized parties learning original addresses without the key
-  - Statistical analysis revealing traffic patterns (non-deterministic modes)
-  - Brute-force attacks on the address space (128-bit AES security)
+- Unauthorized parties learning original addresses without the key
+- Statistical analysis revealing traffic patterns (non-deterministic modes)
+- Brute-force attacks on the address space (128-bit AES security)
 
 What ipcrypt does not protect against:
 
-  - Active attackers modifying, reordering, or removing encrypted addresses
-  - Correlation of identical addresses (deterministic mode)
-  - Traffic analysis based on volume and timing metadata
+- Active attackers modifying, reordering, or removing encrypted addresses
+- Correlation of identical addresses (deterministic mode)
+- Traffic analysis based on volume and timing metadata
 
 Key management:
 
-  - Generate keys using `crypto_ipcrypt_keygen()`, `crypto_ipcrypt_nd_keygen()`, `crypto_ipcrypt_ndx_keygen()`, or `crypto_ipcrypt_pfx_keygen()`
-  - Never reuse keys across different variants; use HKDF to derive separate keys if needed
-  - Rotate keys based on usage volume and security requirements
+- Generate keys using `crypto_ipcrypt_keygen()`, `crypto_ipcrypt_nd_keygen()`, `crypto_ipcrypt_ndx_keygen()`, or `crypto_ipcrypt_pfx_keygen()`
+- Never reuse keys across different variants; use HKDF to derive separate keys if needed
+- Rotate keys based on usage volume and security requirements
 
 Tweak generation (ND/NDX modes):
 
-  - Tweaks can be randomly generated using `randombytes_buf`.
+- Tweaks can be randomly generated using `randombytes_buf`.
 
 ## Why encryption instead of truncation?
 
@@ -425,18 +425,18 @@ Truncation is irreversible: once truncated, legitimate needs cannot be satisfied
 
 ## Constants
 
-  - `crypto_ipcrypt_BYTES`
-  - `crypto_ipcrypt_KEYBYTES`
-  - `crypto_ipcrypt_ND_KEYBYTES`
-  - `crypto_ipcrypt_ND_TWEAKBYTES`
-  - `crypto_ipcrypt_ND_INPUTBYTES`
-  - `crypto_ipcrypt_ND_OUTPUTBYTES`
-  - `crypto_ipcrypt_NDX_KEYBYTES`
-  - `crypto_ipcrypt_NDX_TWEAKBYTES`
-  - `crypto_ipcrypt_NDX_INPUTBYTES`
-  - `crypto_ipcrypt_NDX_OUTPUTBYTES`
-  - `crypto_ipcrypt_PFX_KEYBYTES`
-  - `crypto_ipcrypt_PFX_BYTES`
+- `crypto_ipcrypt_BYTES`
+- `crypto_ipcrypt_KEYBYTES`
+- `crypto_ipcrypt_ND_KEYBYTES`
+- `crypto_ipcrypt_ND_TWEAKBYTES`
+- `crypto_ipcrypt_ND_INPUTBYTES`
+- `crypto_ipcrypt_ND_OUTPUTBYTES`
+- `crypto_ipcrypt_NDX_KEYBYTES`
+- `crypto_ipcrypt_NDX_TWEAKBYTES`
+- `crypto_ipcrypt_NDX_INPUTBYTES`
+- `crypto_ipcrypt_NDX_OUTPUTBYTES`
+- `crypto_ipcrypt_PFX_KEYBYTES`
+- `crypto_ipcrypt_PFX_BYTES`
 
 ## Notes
 
@@ -448,5 +448,5 @@ The 32-byte keys in NDX and PFX do not imply 256-bit security.
 
 ## See also
 
-  - [ipcrypt specification](https://ipcrypt-std.github.io/)
-  - [IETF draft](https://datatracker.ietf.org/doc/draft-denis-ipcrypt/)
+- [ipcrypt specification](https://ipcrypt-std.github.io/)
+- [IETF draft](https://datatracker.ietf.org/doc/draft-denis-ipcrypt/)

@@ -142,14 +142,14 @@ It is equivalent to calling `randombytes_buf()` but improves code clarity and ca
 
 ## Constants
 
-  - `crypto_aead_chacha20poly1305_KEYBYTES`
-  - `crypto_aead_chacha20poly1305_NPUBBYTES`
-  - `crypto_aead_chacha20poly1305_ABYTES`
+- `crypto_aead_chacha20poly1305_KEYBYTES`
+- `crypto_aead_chacha20poly1305_NPUBBYTES`
+- `crypto_aead_chacha20poly1305_ABYTES`
 
 ## Algorithm details
 
-  - Encryption: ChaCha20 stream cipher
-  - Authentication: Poly1305 MAC
+- Encryption: ChaCha20 stream cipher
+- Authentication: Poly1305 MAC
 
 ## Notes
 
@@ -161,4 +161,4 @@ This construction is expected to provide post-quantum protection with a securely
 
 ## See also
 
-  - [ChaCha20 and Poly1305 based Cipher Suites for TLS](https://datatracker.ietf.org/doc/html/draft-agl-tls-chacha20poly1305-04) - Specification of the original construction
+- [ChaCha20 and Poly1305 based Cipher Suites for TLS](https://datatracker.ietf.org/doc/html/draft-agl-tls-chacha20poly1305-04) - Specification of the original construction

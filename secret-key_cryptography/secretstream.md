@@ -2,13 +2,13 @@
 
 This high-level API encrypts a sequence of messages, or a single message split into an arbitrary number of chunks, using a secret key, with the following properties:
 
-  - Messages cannot be truncated, removed, reordered, duplicated or modified without this being detected by the decryption functions.
-  - The same sequence encrypted twice will produce different ciphertexts.
-  - An authentication tag is added to each encrypted message: stream corruption will be detected early, without having to read the stream until the end.
-  - Each message can include additional data (e.g., timestamp, protocol version) in the computation of the authentication tag.
-  - Messages can have different sizes.
-  - There are no practical limits to the total length of the stream, or to the total number of individual messages.
-  - Ratcheting: at any point in the stream, it is possible to “forget” the key used to encrypt the previous messages, and switch to a new key.
+- Messages cannot be truncated, removed, reordered, duplicated or modified without this being detected by the decryption functions.
+- The same sequence encrypted twice will produce different ciphertexts.
+- An authentication tag is added to each encrypted message: stream corruption will be detected early, without having to read the stream until the end.
+- Each message can include additional data (e.g., timestamp, protocol version) in the computation of the authentication tag.
+- Messages can have different sizes.
+- There are no practical limits to the total length of the stream, or to the total number of individual messages.
+- Ratcheting: at any point in the stream, it is possible to “forget” the key used to encrypt the previous messages, and switch to a new key.
 
 This API can be used to securely send an ordered sequence of messages to a peer. Since the length of the stream is not limited, it can also be used to encrypt files regardless of their size.
 
@@ -110,10 +110,10 @@ An encrypted stream starts with a short header, whose size is `crypto_secretstre
 
 A tag is attached to each message. That tag can be any of:
 
-  - `0`, or `crypto_secretstream_xchacha20poly1305_TAG_MESSAGE`: the most common tag, that doesn’t add any information about the nature of the message.
-  - `crypto_secretstream_xchacha20poly1305_TAG_FINAL`: indicates that the message marks the end of the stream, and erases the secret key used to encrypt the previous sequence.
-  - `crypto_secretstream_xchacha20poly1305_TAG_PUSH`: indicates that the message marks the end of a set of messages, but not the end of the stream. For example, a huge JSON string sent as multiple chunks can use this tag to indicate to the application that the string is complete and that it can be decoded. But the stream itself is not closed, and more data may follow.
-  - `crypto_secretstream_xchacha20poly1305_TAG_REKEY`: “forget” the key used to encrypt this message and the previous ones, and derive a new secret key.
+- `0`, or `crypto_secretstream_xchacha20poly1305_TAG_MESSAGE`: the most common tag, that doesn’t add any information about the nature of the message.
+- `crypto_secretstream_xchacha20poly1305_TAG_FINAL`: indicates that the message marks the end of the stream, and erases the secret key used to encrypt the previous sequence.
+- `crypto_secretstream_xchacha20poly1305_TAG_PUSH`: indicates that the message marks the end of a set of messages, but not the end of the stream. For example, a huge JSON string sent as multiple chunks can use this tag to indicate to the application that the string is complete and that it can be decoded. But the stream itself is not closed, and more data may follow.
+- `crypto_secretstream_xchacha20poly1305_TAG_REKEY`: “forget” the key used to encrypt this message and the previous ones, and derive a new secret key.
 
 A typical encrypted stream simply attaches `0` as a tag to all messages, except the last one which is tagged as `TAG_FINAL`.
 
@@ -225,14 +225,14 @@ This updates the state, but doesn’t add any information about the key change t
 
 ## Constants
 
-  - `crypto_secretstream_xchacha20poly1305_ABYTES`
-  - `crypto_secretstream_xchacha20poly1305_HEADERBYTES`
-  - `crypto_secretstream_xchacha20poly1305_KEYBYTES`
-  - `crypto_secretstream_xchacha20poly1305_MESSAGEBYTES_MAX`
-  - `crypto_secretstream_xchacha20poly1305_TAG_MESSAGE`
-  - `crypto_secretstream_xchacha20poly1305_TAG_PUSH`
-  - `crypto_secretstream_xchacha20poly1305_TAG_REKEY`
-  - `crypto_secretstream_xchacha20poly1305_TAG_FINAL`
+- `crypto_secretstream_xchacha20poly1305_ABYTES`
+- `crypto_secretstream_xchacha20poly1305_HEADERBYTES`
+- `crypto_secretstream_xchacha20poly1305_KEYBYTES`
+- `crypto_secretstream_xchacha20poly1305_MESSAGEBYTES_MAX`
+- `crypto_secretstream_xchacha20poly1305_TAG_MESSAGE`
+- `crypto_secretstream_xchacha20poly1305_TAG_PUSH`
+- `crypto_secretstream_xchacha20poly1305_TAG_REKEY`
+- `crypto_secretstream_xchacha20poly1305_TAG_FINAL`
 
 ## Algorithm
 

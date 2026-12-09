@@ -72,13 +72,13 @@ The actual number of bytes written to `mac` is stored in `*maclen_p`; passing `N
 
 ## Constants
 
-  - `crypto_aead_aes256gcm_KEYBYTES`
-  - `crypto_aead_aes256gcm_NPUBBYTES`
-  - `crypto_aead_aes256gcm_ABYTES`
+- `crypto_aead_aes256gcm_KEYBYTES`
+- `crypto_aead_aes256gcm_NPUBBYTES`
+- `crypto_aead_aes256gcm_ABYTES`
 
 ## Data types
 
-  - `crypto_aead_aes256gcm_state`
+- `crypto_aead_aes256gcm_state`
 
 ## Notes
 

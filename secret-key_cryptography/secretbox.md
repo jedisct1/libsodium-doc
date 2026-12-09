@@ -25,8 +25,8 @@ if (crypto_secretbox_open_easy(decrypted, ciphertext, CIPHERTEXT_LEN, nonce, key
 
 This operation:
 
-  - Encrypts a message with a key and a nonce to keep it confidential
-  - Computes an authentication tag. This tag is used to make sure that the message hasn’t been tampered with before decrypting it.
+- Encrypts a message with a key and a nonce to keep it confidential
+- Computes an authentication tag. This tag is used to make sure that the message hasn’t been tampered with before decrypting it.
 
 A single key is used both to encrypt/authenticate and verify/decrypt messages. For this reason, it is critical to keep the key confidential.
 
@@ -111,14 +111,14 @@ It is equivalent to calling `randombytes_buf()` but improves code clarity and ca
 
 ## Constants
 
-  - `crypto_secretbox_KEYBYTES`
-  - `crypto_secretbox_MACBYTES`
-  - `crypto_secretbox_NONCEBYTES`
+- `crypto_secretbox_KEYBYTES`
+- `crypto_secretbox_MACBYTES`
+- `crypto_secretbox_NONCEBYTES`
 
 ## Algorithm details
 
-  - Encryption: XSalsa20 stream cipher
-  - Authentication: Poly1305 MAC
+- Encryption: XSalsa20 stream cipher
+- Authentication: Poly1305 MAC
 
 ## Notes
 

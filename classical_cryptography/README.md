@@ -10,10 +10,10 @@ Key encapsulation does not authenticate the sender or replace a digital signatur
 
 ## Classical public-key APIs
 
-  - [Authenticated encryption (`crypto_box`)](../public-key_cryptography/authenticated_encryption.md) encrypts messages between parties that know each other’s public keys.
-  - [Sealed boxes (`crypto_box_seal`)](../public-key_cryptography/sealed_boxes.md) encrypt to a recipient without identifying the sender.
-  - [Key exchange (`crypto_kx`)](../key_exchange/README.md) derives separate transmit and receive keys from the peers’ key pairs.
-  - [Signatures (`crypto_sign`)](../public-key_cryptography/public-key_signatures.md) sign messages and verify Ed25519 signatures.
+- [Authenticated encryption (`crypto_box`)](../public-key_cryptography/authenticated_encryption.md) encrypts messages between parties that know each other’s public keys.
+- [Sealed boxes (`crypto_box_seal`)](../public-key_cryptography/sealed_boxes.md) encrypt to a recipient without identifying the sender.
+- [Key exchange (`crypto_kx`)](../key_exchange/README.md) derives separate transmit and receive keys from the peers’ key pairs.
+- [Signatures (`crypto_sign`)](../public-key_cryptography/public-key_signatures.md) sign messages and verify Ed25519 signatures.
 
 ## Low-level operations
 
