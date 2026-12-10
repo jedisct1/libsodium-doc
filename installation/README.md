@@ -176,17 +176,13 @@ See the [quickstart](../quickstart/README.md) and [usage](../usage/README.md) se
 
 ## Integrity checking
 
-Distribution files can be verified with [Minisign](https://jedisct1.github.io/minisign/) using the following Ed25519 key:
-
-`RWQf6LRCGA9i53mlYecO4IzT51TGPpvWucNSCh1CBM0QTaLn73Y7GFO3`
-
-The `.minisig` file should be present in the same directory as the main file. The typical command to verify a file is:
+To verify a tarball’s post-quantum signature, use `minisign` from [Minisign 2](https://jedisct1.github.io/minisign/). Download the matching `.minisig2` file and save it alongside the tarball without renaming it. Run the following command from that directory, passing the tarball itself to `-m`:
 
 ``` sh
-minisign -VP RWQf6LRCGA9i53mlYecO4IzT51TGPpvWucNSCh1CBM0QTaLn73Y7GFO3 -m <file>
+minisign -V -P U0ydTozIP3s57PgrY/1q9ZDA1h28+6Yg2Omth5KCXI18cSA/YcLZe3ks -m libsodium-1.0.22-stable.tar.gz
 ```
 
-Or with GnuPG and the following RSA key:
+You can also verify distribution files with GnuPG and the following RSA key:
 
 ``` text
 -----BEGIN PGP PUBLIC KEY BLOCK-----
