@@ -151,6 +151,7 @@ Here are some libraries and frameworks using libsodium. Send a [pull request](ht
 - [pgsodium](https://github.com/michelp/pgsodium): Postgres extension wrapper around libsodium.
 - [spake2+ee](https://github.com/jedisct1/spake2-ee): A SPAKE2+ implementation.
 - [iota.c](https://github.com/iotaledger-archive/iota.c): An IOTA Client library in C.
+- [web-bot-auth-php](https://github.com/Enfiladeguide/web-bot-auth-php): Signs HTTP requests as a Web Bot Auth agent (RFC 9421, Ed25519) and publishes the signed key directory, in PHP.
 
 ## Companies using libsodium
 
