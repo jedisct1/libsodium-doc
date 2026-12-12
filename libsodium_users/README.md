@@ -20,6 +20,7 @@ Here are some applications using libsodium. Send a [pull request](https://github
 - [Dovecot](https://dovecot.org): Dovecot is an open source IMAP and POP3 email server for Linux/Unix-like systems, written with security primarily in mind.
 - [Duniter](https://duniter.org): Duniter is an open source Relative Money Theory distributed forged blockchain, and the clients (silkaj, duniterpy, cesium, …) use libsodium.
 - [emberclear](https://emberclear.io): An open source, privacy-first, encrypted chat app using progressive web app technologies. Built with [Ember](http://emberjs.com) using all of the latest experimental features.
+- [Enfilade](https://enfilade.guide/en): A museum guide in four languages. Its crawler signs every request with Ed25519 (Web Bot Auth, RFC 9421).
 - [ente](https://ente.io): A simple, end-to-end encrypted backup solution for photos and videos.
 - [EQEmu](http://www.eqemulator.org): An open source project committed to providing custom EverQuest servers.
 - [Evernym Plenum](http://evernym.com/): A byzantine fault tolerant protocol.
