@@ -15,34 +15,34 @@ The “combined mode” API of each construction appends the authentication tag 
 
 ### Availability and interoperability
 
-| Construction | Key size | Nonce size | Block size | MAC size | Availability |
-| :-- | :-- | :-- | :-- | :-- | :-- |
-| AEGIS-128L | 128 bits | 128 bits | 256 bits | 256 bits | libsodium \>= 1.0.19. On the standard track. |
-| AEGIS-256 | 256 bits | 256 bits | 128 bits | 256 bits | libsodium \>= 1.0.19. On the standard track. |
-| AES256-GCM | 256 bits | 96 bits | 128 bits | 128 bits | libsodium \>= 1.0.4 but requires hardware support. IETF standard; also implemented in many other libraries. |
-| ChaCha20-Poly1305 | 256 bits | 64 bits | 512 bits | 128 bits | libsodium \>= 0.6.0. Also implemented in {Libre,Open,Boring}SSL. |
-| ChaCha20-Poly1305-IETF | 256 bits | 96 bits | 512 bits | 128 bits | libsodium \>= 1.0.4. IETF standard; also implemented in Ring, {Libre,Open,Boring}SSL and other libraries. |
-| XChaCha20-Poly1305-IETF | 256 bits | 192 bits | 512 bits | 128 bits | libsodium \>= 1.0.12. Not standardized but widely implemented. |
+| Construction            | Key size | Nonce size | Block size | MAC size | Availability                                                                                                                   |
+| :---------------------- | :------- | :--------- | :--------- | :------- | :----------------------------------------------------------------------------------------------------------------------------- |
+| AEGIS-128L              | 128 bits | 128 bits   | 256 bits   | 256 bits | libsodium \>= 1.0.19. [RFC 10032](https://www.rfc-editor.org/rfc/rfc10032.html).                                               |
+| AEGIS-256               | 256 bits | 256 bits   | 128 bits   | 256 bits | libsodium \>= 1.0.19. [RFC 10032](https://www.rfc-editor.org/rfc/rfc10032.html).                                               |
+| AES256-GCM              | 256 bits | 96 bits    | 128 bits   | 128 bits | Requires hardware support. [RFC 5116](https://www.rfc-editor.org/rfc/rfc5116.html); also implemented in many other libraries.  |
+| ChaCha20-Poly1305       | 256 bits | 64 bits    | 512 bits   | 128 bits | Also implemented in {Libre,Open,Boring}SSL.                                                                                    |
+| ChaCha20-Poly1305-IETF  | 256 bits | 96 bits    | 512 bits   | 128 bits | [RFC 8439](https://www.rfc-editor.org/rfc/rfc8439.html); also implemented in Ring, {Libre,Open,Boring}SSL and other libraries. |
+| XChaCha20-Poly1305-IETF | 256 bits | 192 bits   | 512 bits   | 128 bits | libsodium \>= 1.0.12. Not standardized but widely implemented.                                                                 |
 
 ## Limitations
 
-| Construction | Max bytes for a single (key,nonce) |
-| :-- | :-- |
-| AEGIS-256 | No practical limits |
-| AEGIS-128L | No practical limits |
+| Construction            | Max bytes for a single (key,nonce)  |
+| :---------------------- | :---------------------------------- |
+| AEGIS-256               | No practical limits                 |
+| AEGIS-128L              | No practical limits                 |
 | XChaCha20-Poly1305-IETF | No practical limits (\~ 2^64 bytes) |
-| ChaCha20-Poly1305 | No practical limits (\~ 2^64 bytes) |
-| ChaCha20-Poly1305-IETF | 256 GB |
-| AES256-GCM | \~ 64 GB |
+| ChaCha20-Poly1305       | No practical limits (\~ 2^64 bytes) |
+| ChaCha20-Poly1305-IETF  | 256 GB                              |
+| AES256-GCM              | \~ 64 GB                            |
 
-| Construction | Max messages with random nonces |
-| :-- | :-- |
-| AEGIS-256 | No practical limits |
-| XChaCha20-Poly1305-IETF | No practical limits |
-| AEGIS-128L | 2^48 |
-| AES256-GCM | 2^32 |
-| ChaCha20-Poly1305-IETF | 2^32 |
-| ChaCha20-Poly1305 | 2^16 |
+| Construction            | Max messages with random nonces |
+| :---------------------- | :------------------------------ |
+| AEGIS-256               | No practical limits             |
+| XChaCha20-Poly1305-IETF | No practical limits             |
+| AEGIS-128L              | 2^48                            |
+| AES256-GCM              | 2^32                            |
+| ChaCha20-Poly1305-IETF  | 2^32                            |
+| ChaCha20-Poly1305       | 2^16                            |
 
 These figures assume an untruncated (128-bit or 256-bit) authentication tag.
 
@@ -66,52 +66,52 @@ Note that the latter is not a practical concern due to application limits, noisi
 
 - For 16 KB long messages:
 
-| Construction | Max number of encryptions | Max total number of forgery attempts |
-| :-- | :-- | :-- |
-| AEGIS-256 | No practical limits | No practical limits (with 256-bit tags) |
-| AEGIS-128L | No practical limits | No practical limits (with 256-bit tags) |
-| AES256-GCM | \~ 2^38 | 2^64 |
-| All ChaCha20-Poly1305 variants | 2^48 | \~ 2^61 |
+| Construction                   | Max number of encryptions | Max total number of forgery attempts    |
+| :----------------------------- | :------------------------ | :-------------------------------------- |
+| AEGIS-256                      | No practical limits       | No practical limits (with 256-bit tags) |
+| AEGIS-128L                     | No practical limits       | No practical limits (with 256-bit tags) |
+| AES256-GCM                     | \~ 2^38                   | 2^64                                    |
+| All ChaCha20-Poly1305 variants | 2^48                      | \~ 2^61                                 |
 
 - For 1 MB long messages:
 
-| Construction | Max number of encryptions | Max total number of forgery attempts |
-| :-- | :-- | :-- |
-| AEGIS-256 | No practical limits | No practical limits (with 256-bit tags) |
-| AEGIS-128L | No practical limits | No practical limits (with 256-bit tags) |
-| AES256-GCM | \~ 2^32 | 2^64 |
-| All ChaCha20-Poly1305 variants | 2^48 | \~ 2^55 |
+| Construction                   | Max number of encryptions | Max total number of forgery attempts    |
+| :----------------------------- | :------------------------ | :-------------------------------------- |
+| AEGIS-256                      | No practical limits       | No practical limits (with 256-bit tags) |
+| AEGIS-128L                     | No practical limits       | No practical limits (with 256-bit tags) |
+| AES256-GCM                     | \~ 2^32                   | 2^64                                    |
+| All ChaCha20-Poly1305 variants | 2^48                      | \~ 2^55                                 |
 
 - For 1 GB long messages:
 
-| Construction | Max number of encryptions | Max total number of forgery attempts |
-| :-- | :-- | :-- |
-| AEGIS-256 | No practical limits | No practical limits (with 256-bit tags) |
-| AEGIS-128L | No practical limits | No practical limits (with 256-bit tags) |
-| AES256-GCM | \~ 2^22 | 2^64 |
-| All ChaCha20-Poly1305 variants | 2^48 | \~ 2^45 |
+| Construction                   | Max number of encryptions | Max total number of forgery attempts    |
+| :----------------------------- | :------------------------ | :-------------------------------------- |
+| AEGIS-256                      | No practical limits       | No practical limits (with 256-bit tags) |
+| AEGIS-128L                     | No practical limits       | No practical limits (with 256-bit tags) |
+| AES256-GCM                     | \~ 2^22                   | 2^64                                    |
+| All ChaCha20-Poly1305 variants | 2^48                      | \~ 2^45                                 |
 
 - For 64 GB long messages:
 
-| Construction | Max number of encryptions | Max total number of forgery attempts |
-| :-- | :-- | :-- |
-| AEGIS-256 | No practical limits | No practical limits (with 256-bit tags) |
-| AEGIS-128L | No practical limits | No practical limits (with 256-bit tags) |
-| AES256-GCM | \~ 2^16 | \~ 2^63 |
-| All ChaCha20-Poly1305 variants | 2^48 | \~ 2^39 |
+| Construction                   | Max number of encryptions | Max total number of forgery attempts    |
+| :----------------------------- | :------------------------ | :-------------------------------------- |
+| AEGIS-256                      | No practical limits       | No practical limits (with 256-bit tags) |
+| AEGIS-128L                     | No practical limits       | No practical limits (with 256-bit tags) |
+| AES256-GCM                     | \~ 2^16                   | \~ 2^63                                 |
+| All ChaCha20-Poly1305 variants | 2^48                      | \~ 2^39                                 |
 
 An [interactive AEAD limits calculator](https://aead-limits.libsodium.org/) is also available to compute these limits for other message sizes, tag lengths and nonce constructions.
 
 ### Nonces
 
-| Construction | Safe options to choose a nonce |
-| :-- | :-- |
-| XChaCha20-Poly1305-IETF | Counter, permutation, random |
-| AEGIS-256 | Counter, permutation, random |
-| AEGIS-128L | Counter, permutation, random (\*) |
-| AES256-GCM | Counter, permutation |
-| ChaCha20-Poly1305 | Counter, permutation |
-| ChaCha20-Poly1305-IETF | Counter, permutation |
+| Construction            | Safe options to choose a nonce    |
+| :---------------------- | :-------------------------------- |
+| XChaCha20-Poly1305-IETF | Counter, permutation, random      |
+| AEGIS-256               | Counter, permutation, random      |
+| AEGIS-128L              | Counter, permutation, random (\*) |
+| AES256-GCM              | Counter, permutation              |
+| ChaCha20-Poly1305       | Counter, permutation              |
+| ChaCha20-Poly1305-IETF  | Counter, permutation              |
 
 \*: for a collision probability below 2^-32, random nonces are safe up to 2^48 messages.
 
@@ -139,7 +139,7 @@ ChaCha20 is considerably faster than AES in software-only implementations, makin
 
 Poly1305 is a high-speed message authentication code.
 
-The combination of the ChaCha20 stream cipher with the Poly1305 authenticator was proposed in January 2014 as an alternative to the Salsa20-Poly1305 construction. ChaCha20-Poly1305 was implemented in major operating systems, web browsers and crypto libraries shortly after. It eventually became an official IETF standard in May 2015.
+The combination of the ChaCha20 stream cipher with the Poly1305 authenticator was proposed in January 2014 as an alternative to the Salsa20-Poly1305 construction. ChaCha20-Poly1305 was implemented in major operating systems, web browsers and crypto libraries shortly after. The IETF version was first specified in RFC 7539, published in May 2015. That document has since been replaced by [RFC 8439](https://www.rfc-editor.org/rfc/rfc8439.html).
 
 The ChaCha20-Poly1305 implementation in libsodium is portable across all supported architectures.
 
