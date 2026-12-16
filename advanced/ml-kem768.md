@@ -46,6 +46,8 @@ int crypto_kem_mlkem768_seed_keypair(unsigned char *pk, unsigned char *sk,
 
 The `crypto_kem_mlkem768_seed_keypair()` function computes a deterministic key pair from `seed` (`crypto_kem_mlkem768_SEEDBYTES` bytes).
 
+For long-term storage, save the 64-byte seed instead of the 2400-byte expanded secret key. Generate the seed with `randombytes_buf()` and keep it secret. Use `crypto_kem_mlkem768_seed_keypair()` to regenerate the same key pair when needed.
+
 ``` c
 int crypto_kem_mlkem768_enc(unsigned char *ct, unsigned char *ss,
                             const unsigned char *pk);
