@@ -6,7 +6,7 @@ They do not protect against an attacker with a sufficiently powerful quantum com
 
 For new public-key encryption, use [key encapsulation (`crypto_kem`)](../public-key_cryptography/key_encapsulation.md) to establish a shared secret, then encrypt the message with an [AEAD](../secret-key_cryptography/aead.md) or [`crypto_secretbox`](../secret-key_cryptography/secretbox.md).
 
-Key encapsulation does not authenticate the sender or replace a digital signature.
+Key encapsulation does not authenticate the sender or replace a digital signature. For new signature applications that require post-quantum protection, see [Post-quantum signatures](../public-key_cryptography/post-quantum_signatures.md).
 
 ## Classical public-key APIs
 

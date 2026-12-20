@@ -34,6 +34,8 @@ Keep signing keys separate from KEM keys.
 
 Libsodium’s [Ed25519 signatures](../public-key_cryptography/public-key_signatures.md) are classical, even when the encryption uses a hybrid KEM.
 
+For post-quantum signatures, see [Post-quantum signatures](../public-key_cryptography/post-quantum_signatures.md).
+
 Sending one message to several recipients is not a group messaging protocol.
 
 For an ongoing conversation where members can join or leave, use a protocol designed to manage group membership and keys, such as [Messaging Layer Security (RFC 9420)](https://datatracker.ietf.org/doc/rfc9420/).

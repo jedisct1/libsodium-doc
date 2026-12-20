@@ -129,7 +129,7 @@ For libsodium applications, it should be the default choice.
 
 Anyone with the recipient’s public key can create a new encapsulation and a valid encrypted message. The authentication tag detects tampering, but does not identify the sender.
 
-If the application needs sender authentication, use a protocol with [signatures](public-key_signatures.md) or an authenticated key exchange.
+If the application needs sender authentication, use a protocol with [post-quantum signatures](post-quantum_signatures.md) or an authenticated key exchange.
 
 This API was introduced in libsodium 1.0.22.
 

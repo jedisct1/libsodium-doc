@@ -132,11 +132,11 @@ New features will gladly be implemented if they are not redundant and solve comm
 - X-Wing \[DONE\]
 - IPCrypt \[DONE\]
 - CHERI support for the allocation functions
-- See if `wasm32-freestanding` can be supported
+- See if `wasm32-freestanding` can be supported \[DONE\]
 - Consider BLS signatures
 - Consider AES-SIV or another deterministic AE
 - SLH-DSA \[DONE\]
-- ML-DSA \[in progress\]
+- ML-DSA \[DONE\]
 - UOV signatures
 
 ## 2.0.0 roadmap

@@ -42,7 +42,7 @@ The `sodium_hex2bin()` function parses a hexadecimal string `hex` and converts i
 
 `ignore` is a string of characters to skip. For example, the string `": "` allows colons and spaces to be present at any location in the hexadecimal string. These characters will just be ignored. As a result, `"69:FC"`, `"69 FC"`, `"69 : FC"` and `"69FC"` will be valid inputs and produce the same output.
 
-`ignore` can be set to `NULL` to disallow any non-hexadecimal character.
+`ignore` can be set to `NULL` to disallow any non-hexadecimal character. Null bytes (`\0`) are never ignored.
 
 `bin_maxlen` is the maximum number of bytes to put into `bin`.
 
@@ -86,7 +86,7 @@ int sodium_base642bin(unsigned char * const bin, const size_t bin_maxlen,
                       const char ** const b64_end, const int variant);
 ```
 
-The `sodium_base642bin()` function decodes a Base64 string using the given variant and an optional set of characters to ignore (typically: whitespaces and newlines).
+The `sodium_base642bin()` function decodes a Base64 string using the given variant and an optional set of characters to ignore (typically: whitespaces and newlines). Null bytes (`\0`) are never ignored.
 
 If `b64_end` is not `NULL`, it will be set to the address of the first byte after the last valid parsed character.
 

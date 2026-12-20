@@ -1,6 +1,6 @@
 # Public-key signatures
 
-`crypto_sign` uses Ed25519. It is a [classical signature scheme](../classical_cryptography/README.md), not a post-quantum signature scheme.
+`crypto_sign` uses Ed25519. It is a [classical signature scheme](../classical_cryptography/README.md), not a [post-quantum signature scheme](post-quantum_signatures.md).
 
 ## Example (combined mode)
 

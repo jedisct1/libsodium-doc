@@ -22,7 +22,7 @@ int main(void)
 
 Libsodium uses a two-tier versioning system.
 
-**Point releases** (like 1.0.20, 1.0.21, 1.0.22) are tagged when new features are added or significant changes are made.
+**Point releases** (like 1.0.21, 1.0.22, 1.0.23) are tagged when new features are added or significant changes are made.
 
 **Stable releases** happen more frequently between point releases. They fix compilation issues, improve documentation, and enhance performance while remaining fully compatible with their parent point release. They never introduce new features or breaking changes.
 
@@ -166,6 +166,8 @@ The [Ed25519 to X25519 conversion](../advanced/ed25519-curve25519.md) applies on
 It does not produce a `crypto_kem` key pair.
 
 Libsodium’s [Ed25519 signatures](../public-key_cryptography/public-key_signatures.md) are also classical: using them alongside a hybrid KEM does not make the signatures post-quantum.
+
+For post-quantum signatures, use the [post-quantum signature APIs](../public-key_cryptography/post-quantum_signatures.md) (libsodium 1.0.23 or later).
 
 ## How do I hide the length of a message?
 

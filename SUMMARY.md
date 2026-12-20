@@ -28,6 +28,7 @@
   - [IP address encryption](ip_address_encryption/README.md)
 - [Public-key cryptography](public-key_cryptography/README.md)
   - [Key encapsulation](public-key_cryptography/key_encapsulation.md)
+  - [Post-quantum signatures](public-key_cryptography/post-quantum_signatures.md)
 - [Hashing](hashing/README.md)
   - [Generic hashing](hashing/generic_hashing.md)
   - [Short-input hashing](hashing/short-input_hashing.md)
