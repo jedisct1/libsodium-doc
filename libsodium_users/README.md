@@ -157,6 +157,8 @@ Here are some libraries and frameworks using libsodium. Send a [pull request](ht
 
 Here are some companies using libsodium, possibly in closed source products. Send a [pull request](https://github.com/jedisct1/libsodium-doc/blob/master/libsodium_users/README.md) to add yours to that list.
 
+- [ArabyBot](https://arabybot.com)
+- [ArabyHost](https://arabyhost.com)
 - [Arpa Information Technology Solutions](https://arpa.ph/)
 - [Assa Abloy](https://www.assaabloy.com)
 - [Auth0](https://auth0.com)
