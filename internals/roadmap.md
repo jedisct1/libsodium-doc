@@ -81,7 +81,6 @@ New features will gladly be implemented if they are not redundant and solve comm
 - Keyed (Hash-then-Encrypt) crypto\_pwhash
 - Consider yescrypt
 - Argon2id \[DONE\]
-- Port libhydrogen’s key exchange API
 - SSSE3 ChaCha20 implementation \[DONE\]
 - SSSE3 Salsa20 implementation \[DONE\]
 - SSSE3 Poly1305 implementation \[DONE\]
@@ -141,5 +140,5 @@ New features will gladly be implemented if they are not redundant and solve comm
 
 ## 2.0.0 roadmap
 
-- Switch to a new API (closer to libhydrogen)
+- Switch to a new API (closer to libhydrogen 2)
 - Session support
