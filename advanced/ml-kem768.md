@@ -46,6 +46,8 @@ int crypto_kem_mlkem768_seed_keypair(unsigned char *pk, unsigned char *sk,
 
 The `crypto_kem_mlkem768_seed_keypair()` function computes a deterministic key pair from `seed` (`crypto_kem_mlkem768_SEEDBYTES` bytes).
 
+For long-term storage, save the 64-byte seed instead of the 2400-byte expanded secret key. Generate the seed with `randombytes_buf()` and keep it secret. Use `crypto_kem_mlkem768_seed_keypair()` to regenerate the same key pair when needed.
+
 ``` c
 int crypto_kem_mlkem768_enc(unsigned char *ct, unsigned char *ss,
                             const unsigned char *pk);
@@ -79,11 +81,11 @@ It returns `0` on success and `-1` on failure.
 
 ## Constants
 
-  - `crypto_kem_mlkem768_PUBLICKEYBYTES`
-  - `crypto_kem_mlkem768_SECRETKEYBYTES`
-  - `crypto_kem_mlkem768_CIPHERTEXTBYTES`
-  - `crypto_kem_mlkem768_SHAREDSECRETBYTES`
-  - `crypto_kem_mlkem768_SEEDBYTES`
+- `crypto_kem_mlkem768_PUBLICKEYBYTES`
+- `crypto_kem_mlkem768_SECRETKEYBYTES`
+- `crypto_kem_mlkem768_CIPHERTEXTBYTES`
+- `crypto_kem_mlkem768_SHAREDSECRETBYTES`
+- `crypto_kem_mlkem768_SEEDBYTES`
 
 ## Notes
 
@@ -92,3 +94,5 @@ Unlike the high-level `crypto_kem_*()` API, this primitive does not combine ML-K
 If long-term interoperability is not required, prefer the high-level `crypto_kem_*()` API.
 
 These functions were introduced in libsodium 1.0.22.
+
+ML-KEM768 is a NIST-standardized post-quantum KEM. It establishes a shared secret but does not authenticate the sender.

@@ -54,11 +54,11 @@ The `crypto_kdf_derive_from_key()` function derives a `subkey_id`-th subkey `sub
 
 `subkey_len` must be between `crypto_kdf_BYTES_MIN` (inclusive) and `crypto_kdf_BYTES_MAX` (inclusive).
 
-Similar to a type, the context `ctx` is an 8 character string describing what the key is going to be used for.
+Similar to a type, the context `ctx` is an 8-character string describing what the key is going to be used for.
 
 Its purpose is to mitigate accidental bugs by separating domains. The same function used with the same key but in two distinct contexts is likely to generate two different outputs.
 
-Contexts don’t have to be secret and can have a low entropy.
+Contexts don’t have to be secret and can have low entropy.
 
 Examples of contexts include `UserName`, `__auth__`, `pictures`, and `userdata`.
 
@@ -68,11 +68,11 @@ If more convenient, it is also fine to use a single global context for a whole a
 
 Constants:
 
-  - `crypto_kdf_PRIMITIVE`
-  - `crypto_kdf_BYTES_MIN`
-  - `crypto_kdf_BYTES_MAX`
-  - `crypto_kdf_CONTEXTBYTES`
-  - `crypto_kdf_KEYBYTES`
+- `crypto_kdf_PRIMITIVE`
+- `crypto_kdf_BYTES_MIN`
+- `crypto_kdf_BYTES_MAX`
+- `crypto_kdf_CONTEXTBYTES`
+- `crypto_kdf_KEYBYTES`
 
 Algorithm details:
 
@@ -132,3 +132,7 @@ crypto_aead_chacha20poly1305_encrypt(c, NULL, MESSAGE, MESSAGE_LEN,
                                      n + crypto_core_hchacha20_INPUTBYTES,
                                      k2);
 ```
+
+## Notes
+
+The symmetric `crypto_kdf` derivation is suitable for post-quantum use with a high-entropy 256-bit master key. It cannot make a weak or exposed master key secure.

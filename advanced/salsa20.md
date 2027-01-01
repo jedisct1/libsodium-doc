@@ -48,12 +48,12 @@ void crypto_stream_salsa20_keygen(unsigned char k[crypto_stream_salsa20_KEYBYTES
 
 This helper function introduced in libsodium 1.0.12 creates a random key `k`.
 
-It is equivalent to calling `randombytes_buf()` but improves code clarity and can prevent misuse by ensuring that the provided key length is always be correct.
+It is equivalent to calling `randombytes_buf()` but improves code clarity and can prevent misuse by ensuring that the provided key length is always correct.
 
 ## Constants
 
-  - `crypto_stream_salsa20_KEYBYTES`
-  - `crypto_stream_salsa20_NONCEBYTES`
+- `crypto_stream_salsa20_KEYBYTES`
+- `crypto_stream_salsa20_NONCEBYTES`
 
 ## Notes
 
@@ -62,6 +62,8 @@ The nonce is 64 bits long. In order to prevent nonce reuse, if a key is being re
 Alternatively, XSalsa20, a variant of Salsa20 with a longer nonce, can be used.
 
 The functions described above perform 20 rounds of Salsa20.
+
+Full-round Salsa20 is expected to provide post-quantum confidentiality with a securely established 256-bit secret key and no nonce reuse. Prefer it over the reduced-round variants.
 
 Faster, reduced-rounds versions are also available:
 

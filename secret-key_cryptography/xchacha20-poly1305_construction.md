@@ -112,7 +112,7 @@ int crypto_aead_xchacha20poly1305_ietf_encrypt_detached(unsigned char *c,
 
 The `crypto_aead_xchacha20poly1305_ietf_encrypt_detached()` function encrypts a message `m` with a key `k` and a nonce `npub`. It puts the resulting ciphertext, whose length is equal to the message, into `c`.
 
-It also computes a tag that authenticates the ciphertext as well as optional, additional data `ad` of length `adlen`. This tag is put into `mac`, and its length is `crypto_aead_xchacha20poly1305_ietf_ABYTES` bytes.
+It also computes a tag that authenticates the ciphertext as well as optional, additional data `ad` of length `adlen`. This tag is put into `mac`, and its length is `crypto_aead_xchacha20poly1305_ietf_ABYTES` bytes. The actual number of bytes written to `mac` is stored in `*maclen_p`; passing `NULL` for `maclen_p` is safe and recommended.
 
 `nsec` is not used by this particular construction and should always be `NULL`.
 
@@ -142,21 +142,23 @@ void crypto_aead_xchacha20poly1305_ietf_keygen(unsigned char k[crypto_aead_xchac
 
 This helper function introduced in libsodium 1.0.12 creates a random key `k`.
 
-It is equivalent to calling `randombytes_buf()` but improves code clarity and can prevent misuse by ensuring that the provided key length is always be correct.
+It is equivalent to calling `randombytes_buf()` but improves code clarity and can prevent misuse by ensuring that the provided key length is always correct.
 
 ## Constants
 
-  - `crypto_aead_xchacha20poly1305_ietf_KEYBYTES`
-  - `crypto_aead_xchacha20poly1305_ietf_NPUBBYTES`
-  - `crypto_aead_xchacha20poly1305_ietf_ABYTES`
+- `crypto_aead_xchacha20poly1305_ietf_KEYBYTES`
+- `crypto_aead_xchacha20poly1305_ietf_NPUBBYTES`
+- `crypto_aead_xchacha20poly1305_ietf_ABYTES`
 
 ## Algorithm details
 
-  - Encryption: XChaCha20 stream cipher
-  - Authentication: Poly1305 MAC
+- Encryption: XChaCha20 stream cipher
+- Authentication: Poly1305 MAC
 
 ## Notes
 
 XChaCha20-Poly1305 was introduced in libsodium 1.0.12.
 
 Unlike other variants directly using the ChaCha20 cipher, generating a random nonce for each message is acceptable with this XChaCha20-based construction, provided that the output of the PRNG is indistinguishable from random data.
+
+XChaCha20-Poly1305 is expected to provide post-quantum protection with a securely established 256-bit secret key and no nonce reuse.

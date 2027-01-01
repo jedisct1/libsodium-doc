@@ -4,7 +4,7 @@
 
 Libsodium uses a two-tier release system:
 
-**Point releases** (e.g., 1.0.20, 1.0.21, 1.0.22) are tagged from time to time, typically when new features are added or significant changes are made.
+**Point releases** (e.g., 1.0.21, 1.0.22, 1.0.23) are tagged from time to time, typically when new features are added or significant changes are made.
 
 **Stable releases** are frequent updates to the current point release. They address compilation issues, documentation problems, and performance improvements while remaining fully compatible with their parent point release. No new features, no breaking changes.
 
@@ -37,6 +37,8 @@ env CFLAGS="$CFLAGS -march=armv8-a+crypto+aes" ./configure
 make && make check
 sudo make install
 ```
+
+Compilation with custom compiler flags is untested and unsupported.
 
 Since different files are compiled for different CPU classes, and to prevent unwanted optimizations, link-time optimization (LTO) should not be used.
 
@@ -76,7 +78,7 @@ They include header files as well as static (`.LIB`) and shared (`.DLL`) librari
 
 ### Note for Visual Studio
 
-Projects willing to statically link Sodium must define a macro named `SODIUM_STATIC`. This will prevent symbol definitions from being referenced with `__declspec(dllexport)`.
+Projects wishing to statically link Sodium must define a macro named `SODIUM_STATIC`. This will prevent symbol definitions from being referenced with `__declspec(dllexport)`.
 
 ## Cross-compiling to Android
 
@@ -131,7 +133,7 @@ make && sudo make install
 
 ## Compiling and cross-compiling with Zig
 
-[Zig](https://ziglang.org) can be used to compile or cross-compile to any supported target:
+[Zig](https://ziglang.org) (0.17 or later) can be used to compile or cross-compile to any supported target:
 
 Compilation for the current target:
 
@@ -150,7 +152,10 @@ Cross-compilation:
 ``` sh
 $ zig build -Doptimize=ReleaseFast -Dtarget=aarch64-windows
 $ zig build -Doptimize=ReleaseFast -Dtarget=riscv64-linux
+$ zig build -Doptimize=ReleaseFast -Dtarget=wasm32-freestanding
 ```
+
+When targeting `wasm32-freestanding`, a minimal `libc` compatibility layer is bundled by default (pass `-Dwasm_freestanding_libc=false` to omit it), and the embedding application must provide `arc4random_buf()`, `malloc()`, and `free()`.
 
 ## Stable branch
 
@@ -174,17 +179,13 @@ See the [quickstart](../quickstart/README.md) and [usage](../usage/README.md) se
 
 ## Integrity checking
 
-Distribution files can be verified with [Minisign](https://jedisct1.github.io/minisign/) using the following Ed25519 key:
-
-`RWQf6LRCGA9i53mlYecO4IzT51TGPpvWucNSCh1CBM0QTaLn73Y7GFO3`
-
-The `.minisig` file should be present in the same directory as the main file. The typical command to verify a file is:
+To verify a tarball’s post-quantum signature, use `minisign` from [Minisign 2](https://jedisct1.github.io/minisign/). Download the matching `.minisig2` file and save it alongside the tarball without renaming it. Run the following command from that directory, passing the tarball itself to `-m`:
 
 ``` sh
-minisign -VP RWQf6LRCGA9i53mlYecO4IzT51TGPpvWucNSCh1CBM0QTaLn73Y7GFO3 -m <file>
+minisign -V -P U0ydTozIP3s57PgrY/1q9ZDA1h28+6Yg2Omth5KCXI18cSA/YcLZe3ks -m libsodium-1.0.23-stable.tar.gz
 ```
 
-Or with GnuPG and the following RSA key:
+You can also verify distribution files with GnuPG and the following RSA key:
 
 ``` text
 -----BEGIN PGP PUBLIC KEY BLOCK-----

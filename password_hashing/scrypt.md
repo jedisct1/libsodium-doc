@@ -87,9 +87,9 @@ int crypto_pwhash_scryptsalsa208sha256_str(char out[crypto_pwhash_scryptsalsa208
 
 The `crypto_pwhash_scryptsalsa208sha256_str()` function puts an ASCII encoded string into `out`, which includes:
 
-  - the result of a memory-hard, CPU-intensive hash function applied to the password `passwd` of length `passwdlen`;
-  - the automatically generated salt used for the previous computation;
-  - the other parameters required to verify the password: `opslimit` and `memlimit`.
+- the result of a memory-hard, CPU-intensive hash function applied to the password `passwd` of length `passwdlen`;
+- the automatically generated salt used for the previous computation;
+- the other parameters required to verify the password: `opslimit` and `memlimit`.
 
 `crypto_pwhash_scryptsalsa208sha256_OPSLIMIT_INTERACTIVE` and `crypto_pwhash_scryptsalsa208sha256_MEMLIMIT_INTERACTIVE` are safe baseline values to use for `opslimit` and `memlimit`.
 
@@ -144,31 +144,31 @@ Please note that `r` is specified in kilobytes, not in bytes as in the Sodium AP
 
 ## Constants
 
-  - `crypto_pwhash_scryptsalsa208sha256_BYTES_MIN`
-  - `crypto_pwhash_scryptsalsa208sha256_BYTES_MAX`
-  - `crypto_pwhash_scryptsalsa208sha256_PASSWD_MIN`
-  - `crypto_pwhash_scryptsalsa208sha256_PASSWD_MAX`
-  - `crypto_pwhash_scryptsalsa208sha256_SALTBYTES`
-  - `crypto_pwhash_scryptsalsa208sha256_STRBYTES`
-  - `crypto_pwhash_scryptsalsa208sha256_STRPREFIX`
-  - `crypto_pwhash_scryptsalsa208sha256_OPSLIMIT_MIN`
-  - `crypto_pwhash_scryptsalsa208sha256_OPSLIMIT_MAX`
-  - `crypto_pwhash_scryptsalsa208sha256_MEMLIMIT_MIN`
-  - `crypto_pwhash_scryptsalsa208sha256_MEMLIMIT_MAX`
-  - `crypto_pwhash_scryptsalsa208sha256_OPSLIMIT_INTERACTIVE`
-  - `crypto_pwhash_scryptsalsa208sha256_MEMLIMIT_INTERACTIVE`
-  - `crypto_pwhash_scryptsalsa208sha256_OPSLIMIT_SENSITIVE`
-  - `crypto_pwhash_scryptsalsa208sha256_MEMLIMIT_SENSITIVE`
+- `crypto_pwhash_scryptsalsa208sha256_BYTES_MIN`
+- `crypto_pwhash_scryptsalsa208sha256_BYTES_MAX`
+- `crypto_pwhash_scryptsalsa208sha256_PASSWD_MIN`
+- `crypto_pwhash_scryptsalsa208sha256_PASSWD_MAX`
+- `crypto_pwhash_scryptsalsa208sha256_SALTBYTES`
+- `crypto_pwhash_scryptsalsa208sha256_STRBYTES`
+- `crypto_pwhash_scryptsalsa208sha256_STRPREFIX`
+- `crypto_pwhash_scryptsalsa208sha256_OPSLIMIT_MIN`
+- `crypto_pwhash_scryptsalsa208sha256_OPSLIMIT_MAX`
+- `crypto_pwhash_scryptsalsa208sha256_MEMLIMIT_MIN`
+- `crypto_pwhash_scryptsalsa208sha256_MEMLIMIT_MAX`
+- `crypto_pwhash_scryptsalsa208sha256_OPSLIMIT_INTERACTIVE`
+- `crypto_pwhash_scryptsalsa208sha256_MEMLIMIT_INTERACTIVE`
+- `crypto_pwhash_scryptsalsa208sha256_OPSLIMIT_SENSITIVE`
+- `crypto_pwhash_scryptsalsa208sha256_MEMLIMIT_SENSITIVE`
 
 ## Notes
 
-Do not forget to initialize the library with `sodium_init()`. `crypto_pwhash_scryptsalsa208sha256_*` will still work without doing so but possibly way slower.
+Do not forget to initialize the library with `sodium_init()`. `crypto_pwhash_scryptsalsa208sha256_*` will still work without doing so but possibly much slower.
 
-Do not use constants (including `crypto_pwhash_cryptsalsa208sha256_OPSLIMIT_*` and `crypto_pwhash_cryptsalsa208sha256_MEMLIMIT_*`) to verify a password or produce a deterministic output. Save the parameters alongside the hash instead.
+Do not use constants (including `crypto_pwhash_scryptsalsa208sha256_OPSLIMIT_*` and `crypto_pwhash_scryptsalsa208sha256_MEMLIMIT_*`) to verify a password or produce a deterministic output. Save the parameters alongside the hash instead.
 
 By doing so, passwords can be rehashed using different parameters if required later on.
 
-For password verification, the recommended interface is `crypto_pwhash_cryptsalsa208sha256_str()` and `crypto_pwhash_cryptsalsa208sha256_str_verify()`. The string produced by `crypto_pwhash_cryptsalsa208sha256_str()` already includes an algorithm identifier and all the parameters, including the automatically generated salt, that were used to hash the password. Subsequently, `crypto_pwhash_cryptsalsa208sha256_str_verify()` automatically decodes these parameters.
+For password verification, the recommended interface is `crypto_pwhash_scryptsalsa208sha256_str()` and `crypto_pwhash_scryptsalsa208sha256_str_verify()`. The string produced by `crypto_pwhash_scryptsalsa208sha256_str()` already includes an algorithm identifier and all the parameters, including the automatically generated salt, that were used to hash the password. Subsequently, `crypto_pwhash_scryptsalsa208sha256_str_verify()` automatically decodes these parameters.
 
 Plaintext passwords should not stay in memory longer than needed.
 
@@ -189,6 +189,8 @@ crypto_pwhash_scryptsalsa208sha256_str(out, prehashed_password, 56, ...);
 crypto_pwhash_scryptsalsa208sha256_str_verify(str, prehashed_password, 56);
 ```
 
+scrypt remains suitable for password hashing in post-quantum applications. Resistance to offline guessing still depends on password entropy and the configured cost parameters.
+
 ## Algorithm details
 
-  - [The scrypt Password-Based Key Derivation Function](https://www.rfc-editor.org/rfc/rfc7914.txt)
+- [The scrypt Password-Based Key Derivation Function](https://www.rfc-editor.org/rfc/rfc7914.txt)

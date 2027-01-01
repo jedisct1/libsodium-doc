@@ -1,6 +1,6 @@
 # HMAC-SHA-2
 
-The keyed message authentication codes HMAC-SHA-256, HMAC-SHA-512 and HMAC-SHA512-256 (truncated HMAC-SHA-512) are provided.
+The keyed message authentication codes HMAC-SHA-256, HMAC-SHA-512 and HMAC-SHA-512-256 (truncated HMAC-SHA-512) are provided.
 
 The [`crypto_auth`](../secret-key_cryptography/secret-key_authentication.md) API provides a simplified interface for message authentication.
 
@@ -99,11 +99,11 @@ void crypto_auth_hmacsha256_keygen(unsigned char k[crypto_auth_hmacsha256_KEYBYT
 
 This helper function introduced in libsodium 1.0.12 creates a random key `k`.
 
-It is equivalent to calling `randombytes_buf()` but improves code clarity and can prevent misuse by ensuring that the provided key length is always be correct.
+It is equivalent to calling `randombytes_buf()` but improves code clarity and can prevent misuse by ensuring that the provided key length is always correct.
 
 ### HMAC-SHA-512
 
-Similarly to the `crypto_auth_hmacsha256_*()` set of functions, the `crypto_auth_hmacsha512_*()` set of functions implements HMAC-SHA512:
+Similarly to the `crypto_auth_hmacsha256_*()` set of functions, the `crypto_auth_hmacsha512_*()` set of functions implements HMAC-SHA-512:
 
 ``` c
 int crypto_auth_hmacsha512(unsigned char *out,
@@ -144,7 +144,7 @@ void crypto_auth_hmacsha512_keygen(unsigned char k[crypto_auth_hmacsha512_KEYBYT
 
 ### HMAC-SHA-512-256
 
-HMAC-SHA-512-256 is implemented as HMAC-SHA-512 with the output truncated to 256 bits. This is slightly faster than HMAC-SHA-256. Note that this construction is not the same as HMAC-SHA-512/256, which is HMAC using the SHA-512/256 function.
+HMAC-SHA-512-256 is implemented as HMAC-SHA-512 with the output truncated to 256 bits. On 64-bit CPUs without dedicated SHA-256 instructions, this is slightly faster than HMAC-SHA-256. Note that this construction is not the same as HMAC-SHA-512/256, which is HMAC using the SHA-512/256 function.
 
 ``` c
 int crypto_auth_hmacsha512256(unsigned char *out,
@@ -183,31 +183,33 @@ void crypto_auth_hmacsha512256_keygen(unsigned char k[crypto_auth_hmacsha512256_
 
 ## Constants
 
-  - `crypto_auth_hmacsha256_BYTES`
-  - `crypto_auth_hmacsha256_KEYBYTES`
-  - `crypto_auth_hmacsha512_BYTES`
-  - `crypto_auth_hmacsha512_KEYBYTES`
-  - `crypto_auth_hmacsha512256_BYTES`
-  - `crypto_auth_hmacsha512256_KEYBYTES`
+- `crypto_auth_hmacsha256_BYTES`
+- `crypto_auth_hmacsha256_KEYBYTES`
+- `crypto_auth_hmacsha512_BYTES`
+- `crypto_auth_hmacsha512_KEYBYTES`
+- `crypto_auth_hmacsha512256_BYTES`
+- `crypto_auth_hmacsha512256_KEYBYTES`
 
 ## Data types
 
-  - `crypto_auth_hmacsha256_state`
-  - `crypto_auth_hmacsha512_state`
-  - `crypto_auth_hmacsha512256_state`
+- `crypto_auth_hmacsha256_state`
+- `crypto_auth_hmacsha512_state`
+- `crypto_auth_hmacsha512256_state`
 
 ## Notes
 
-  - The state must be initialized with `crypto_auth_hmacsha*_init()` before updating or finalizing it. After `crypto_auth_hmacsha*_final()` returns, the state should not be used any more, unless it is reinitialized using `crypto_auth_hmacsha*_init()`.
+- The state must be initialized with `crypto_auth_hmacsha*_init()` before updating or finalizing it. After `crypto_auth_hmacsha*_final()` returns, the state should not be used any more, unless it is reinitialized using `crypto_auth_hmacsha*_init()`.
 
-  - Arbitrary key lengths are supported using the multi-part interface. However, keys larger than 32 bytes are generally useless, even with SHA-512. It has been proven that HMAC offers PRF security with *any* sufficiently large key length.
+- Arbitrary key lengths are supported using the multi-part interface. However, keys larger than 32 bytes are generally useless, even with SHA-512. It has been proven that HMAC offers PRF security with *any* sufficiently large key length.
 
-  - `crypto_auth_hmacsha256_*()` can be used to create AWS HMAC-SHA256 request signatures.
+- `crypto_auth_hmacsha256_*()` can be used to create AWS HMAC-SHA256 request signatures.
 
-  - `crypto_auth_hmacsha512_*()` is only provided for compatibility with legacy protocols specifically requiring that construction. The 32-byte authenticator offered by other functions is more than enough to guarantee that collisions will never occur.
+- `crypto_auth_hmacsha512_*()` is only provided for compatibility with legacy protocols specifically requiring that construction. The 32-byte authenticator offered by other functions is more than enough to guarantee that collisions will never occur.
 
-  - Only use these functions for interoperability with 3rd party services. For everything else, you should probably use `crypto_auth()`/`crypto_auth_verify()` or `crypto_generichash_*()` instead.
+- Only use these functions for interoperability with 3rd party services. For everything else, you should probably use `crypto_auth()`/`crypto_auth_verify()` or `crypto_generichash_*()` instead.
+
+- HMAC-SHA-2 is expected to provide post-quantum authentication with a securely established, high-entropy secret key and a sufficiently long tag.
 
 ## References
 
-  - [When Messages are Keys: Is HMAC a dual-PRF?](https://eprint.iacr.org/2023/861.pdf) - M. Backendal, M. Bellare, Fl. Günther, M. Scarlata.
+- [When Messages are Keys: Is HMAC a dual-PRF?](https://eprint.iacr.org/2023/861.pdf) - M. Backendal, M. Bellare, Fl. Günther, M. Scarlata.

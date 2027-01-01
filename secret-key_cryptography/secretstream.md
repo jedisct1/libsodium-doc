@@ -2,13 +2,13 @@
 
 This high-level API encrypts a sequence of messages, or a single message split into an arbitrary number of chunks, using a secret key, with the following properties:
 
-  - Messages cannot be truncated, removed, reordered, duplicated or modified without this being detected by the decryption functions.
-  - The same sequence encrypted twice will produce different ciphertexts.
-  - An authentication tag is added to each encrypted message: stream corruption will be detected early, without having to read the stream until the end.
-  - Each message can include additional data (ex: timestamp, protocol version) in the computation of the authentication tag.
-  - Messages can have different sizes.
-  - There are no practical limits to the total length of the stream, or to the total number of individual messages.
-  - Ratcheting: at any point in the stream, it is possible to “forget” the key used to encrypt the previous messages, and switch to a new key.
+- Messages cannot be truncated, removed, reordered, duplicated or modified without this being detected by the decryption functions.
+- The same sequence encrypted twice will produce different ciphertexts.
+- An authentication tag is added to each encrypted message: stream corruption will be detected early, without having to read the stream until the end.
+- Each message can include additional data (e.g., timestamp, protocol version) in the computation of the authentication tag.
+- Messages can have different sizes.
+- There are no practical limits to the total length of the stream, or to the total number of individual messages.
+- Ratcheting: at any point in the stream, it is possible to “forget” the key used to encrypt the previous messages, and switch to a new key.
 
 This API can be used to securely send an ordered sequence of messages to a peer. Since the length of the stream is not limited, it can also be used to encrypt files regardless of their size.
 
@@ -100,7 +100,7 @@ if (crypto_secretstream_xchacha20poly1305_pull
 assert(tag == crypto_secretstream_xchacha20poly1305_TAG_FINAL);
 ```
 
-See down below for a complete example of file encryption/decryption using the secretstream API.
+See below for a complete example of file encryption/decryption using the secretstream API.
 
 ## Usage
 
@@ -110,10 +110,10 @@ An encrypted stream starts with a short header, whose size is `crypto_secretstre
 
 A tag is attached to each message. That tag can be any of:
 
-  - `0`, or `crypto_secretstream_xchacha20poly1305_TAG_MESSAGE`: the most common tag, that doesn’t add any information about the nature of the message.
-  - `crypto_secretstream_xchacha20poly1305_TAG_FINAL`: indicates that the message marks the end of the stream, and erases the secret key used to encrypt the previous sequence.
-  - `crypto_secretstream_xchacha20poly1305_TAG_PUSH`: indicates that the message marks the end of a set of messages, but not the end of the stream. For example, a huge JSON string sent as multiple chunks can use this tag to indicate to the application that the string is complete and that it can be decoded. But the stream itself is not closed, and more data may follow.
-  - `crypto_secretstream_xchacha20poly1305_TAG_REKEY`: “forget” the key used to encrypt this message and the previous ones, and derive a new secret key.
+- `0`, or `crypto_secretstream_xchacha20poly1305_TAG_MESSAGE`: the most common tag, that doesn’t add any information about the nature of the message.
+- `crypto_secretstream_xchacha20poly1305_TAG_FINAL`: indicates that the message marks the end of the stream, and erases the secret key used to encrypt the previous sequence.
+- `crypto_secretstream_xchacha20poly1305_TAG_PUSH`: indicates that the message marks the end of a set of messages, but not the end of the stream. For example, a huge JSON string sent as multiple chunks can use this tag to indicate to the application that the string is complete and that it can be decoded. But the stream itself is not closed, and more data may follow.
+- `crypto_secretstream_xchacha20poly1305_TAG_REKEY`: “forget” the key used to encrypt this message and the previous ones, and derive a new secret key.
 
 A typical encrypted stream simply attaches `0` as a tag to all messages, except the last one which is tagged as `TAG_FINAL`.
 
@@ -132,7 +132,19 @@ Creates a random, secret key to encrypt a stream, and stores it into `k`.
 
 Note that using this function is not required to obtain a suitable key: the `secretstream` API can use any secret key whose size is `crypto_secretstream_xchacha20poly1305_KEYBYTES` bytes.
 
-Network protocols can leverage the key exchange API in order to get a shared key that can be used to encrypt streams. Similarly, file encryption applications can use the password hashing API to get a key that can be used with the functions below.
+To encrypt a stream for a recipient, use [`crypto_kem`](../public-key_cryptography/key_encapsulation.md) with the recipient’s authenticated public key to establish a shared secret.
+
+Send the KEM ciphertext along with the stream header so the recipient can recover the shared secret.
+
+For a bidirectional connection, use the shared secret as the master key for [`crypto_kdf_derive_from_key()`](../key_derivation/README.md).
+
+Derive a `crypto_secretstream_xchacha20poly1305_KEYBYTES`-byte key for each direction.
+
+Both peers use the same 8-byte context and agree on the subkey IDs: for example, `1` for client-to-server traffic and `2` for server-to-client traffic.
+
+Encapsulation alone does not authenticate the sender.
+
+For password-based file encryption, use the [password hashing API](../password_hashing/README.md) to derive the stream key.
 
 ``` c
 int crypto_secretstream_xchacha20poly1305_init_push
@@ -198,7 +210,7 @@ Applications will typically call this function in a loop, until a message with t
 
 ### Rekeying
 
-Rekeying happens automatically and transparently, before the internal counter of the underlying cipher wraps. Therefore, streams can be arbitrary large.
+Rekeying happens automatically and transparently, before the internal counter of the underlying cipher wraps. Therefore, streams can be arbitrarily large.
 
 Optionally, applications for which forward secrecy is critical can attach the `crypto_secretstream_xchacha20poly1305_TAG_REKEY` tag to a message in order to trigger an explicit rekeying. The decryption API will automatically update the key if this tag is found attached to a message.
 
@@ -213,14 +225,14 @@ This updates the state, but doesn’t add any information about the key change t
 
 ## Constants
 
-  - `crypto_secretstream_xchacha20poly1305_ABYTES`
-  - `crypto_secretstream_xchacha20poly1305_HEADERBYTES`
-  - `crypto_secretstream_xchacha20poly1305_KEYBYTES`
-  - `crypto_secretstream_xchacha20poly1305_MESSAGEBYTES_MAX`
-  - `crypto_secretstream_xchacha20poly1305_TAG_MESSAGE`
-  - `crypto_secretstream_xchacha20poly1305_TAG_PUSH`
-  - `crypto_secretstream_xchacha20poly1305_TAG_REKEY`
-  - `crypto_secretstream_xchacha20poly1305_TAG_FINAL`
+- `crypto_secretstream_xchacha20poly1305_ABYTES`
+- `crypto_secretstream_xchacha20poly1305_HEADERBYTES`
+- `crypto_secretstream_xchacha20poly1305_KEYBYTES`
+- `crypto_secretstream_xchacha20poly1305_MESSAGEBYTES_MAX`
+- `crypto_secretstream_xchacha20poly1305_TAG_MESSAGE`
+- `crypto_secretstream_xchacha20poly1305_TAG_PUSH`
+- `crypto_secretstream_xchacha20poly1305_TAG_REKEY`
+- `crypto_secretstream_xchacha20poly1305_TAG_FINAL`
 
 ## Algorithm
 
@@ -363,3 +375,7 @@ main(void)
     return 0;
 }
 ```
+
+## Notes
+
+XChaCha20-Poly1305 stream encryption is expected to provide post-quantum protection with a securely established 256-bit secret key. For public-key encryption, X-Wing establishes that secret but does not authenticate the sender.

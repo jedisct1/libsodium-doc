@@ -62,9 +62,9 @@ The computed key is stored into `out`, representing the address of a dedicated s
 
 `alg` is an identifier for the algorithm to use and should be set to one of the following values:
 
-  - `crypto_pwhash_ALG_DEFAULT`: the currently recommended algorithm, which can change from one version of libsodium to another.
-  - `crypto_pwhash_ALG_ARGON2I13`: version 1.3 of the Argon2i algorithm.
-  - `crypto_pwhash_ALG_ARGON2ID13`: version 1.3 of the Argon2id algorithm, available since libsodium 1.0.13.
+- `crypto_pwhash_ALG_DEFAULT`: the currently recommended algorithm, which can change from one version of libsodium to another.
+- `crypto_pwhash_ALG_ARGON2I13`: version 1.3 of the Argon2i algorithm.
+- `crypto_pwhash_ALG_ARGON2ID13`: version 1.3 of the Argon2id algorithm, available since libsodium 1.0.13.
 
 For interactive, online operations, `crypto_pwhash_OPSLIMIT_INTERACTIVE` and `crypto_pwhash_MEMLIMIT_INTERACTIVE` provide a baseline for these two parameters. This currently requires 64 MiB of dedicated RAM. Higher values may improve security (see below).
 
@@ -90,9 +90,9 @@ int crypto_pwhash_str(char out[crypto_pwhash_STRBYTES],
 
 The `crypto_pwhash_str()` function puts an ASCII encoded string into `out`, which includes:
 
-  - the result of a memory-hard, CPU-intensive hash function applied to the   password `passwd` of length `passwdlen`;
-  - the automatically generated salt used for the previous computation;
-  - the other parameters required to verify the password, including the algorithm identifier, its version, `opslimit`, and `memlimit`.
+- the result of a memory-hard, CPU-intensive hash function applied to the   password `passwd` of length `passwdlen`;
+- the automatically generated salt used for the previous computation;
+- the other parameters required to verify the password, including the algorithm identifier, its version, `opslimit`, and `memlimit`.
 
 `out` must be a dedicated storage area that’s large enough to hold `crypto_pwhash_STRBYTES` bytes, but the actual output string may be shorter.
 
@@ -147,26 +147,26 @@ However, the best defense against brute-force password cracking is to use strong
 
 ## Constants
 
-  - `crypto_pwhash_ALG_ARGON2I13`
-  - `crypto_pwhash_ALG_ARGON2ID13`
-  - `crypto_pwhash_ALG_DEFAULT`
-  - `crypto_pwhash_BYTES_MAX`
-  - `crypto_pwhash_BYTES_MIN`
-  - `crypto_pwhash_MEMLIMIT_INTERACTIVE`
-  - `crypto_pwhash_MEMLIMIT_MAX`
-  - `crypto_pwhash_MEMLIMIT_MIN`
-  - `crypto_pwhash_MEMLIMIT_MODERATE`
-  - `crypto_pwhash_MEMLIMIT_SENSITIVE`
-  - `crypto_pwhash_OPSLIMIT_INTERACTIVE`
-  - `crypto_pwhash_OPSLIMIT_MAX`
-  - `crypto_pwhash_OPSLIMIT_MIN`
-  - `crypto_pwhash_OPSLIMIT_MODERATE`
-  - `crypto_pwhash_OPSLIMIT_SENSITIVE`
-  - `crypto_pwhash_PASSWD_MAX`
-  - `crypto_pwhash_PASSWD_MIN`
-  - `crypto_pwhash_SALTBYTES`
-  - `crypto_pwhash_STRBYTES`
-  - `crypto_pwhash_STRPREFIX`
+- `crypto_pwhash_ALG_ARGON2I13`
+- `crypto_pwhash_ALG_ARGON2ID13`
+- `crypto_pwhash_ALG_DEFAULT`
+- `crypto_pwhash_BYTES_MAX`
+- `crypto_pwhash_BYTES_MIN`
+- `crypto_pwhash_MEMLIMIT_INTERACTIVE`
+- `crypto_pwhash_MEMLIMIT_MAX`
+- `crypto_pwhash_MEMLIMIT_MIN`
+- `crypto_pwhash_MEMLIMIT_MODERATE`
+- `crypto_pwhash_MEMLIMIT_SENSITIVE`
+- `crypto_pwhash_OPSLIMIT_INTERACTIVE`
+- `crypto_pwhash_OPSLIMIT_MAX`
+- `crypto_pwhash_OPSLIMIT_MIN`
+- `crypto_pwhash_OPSLIMIT_MODERATE`
+- `crypto_pwhash_OPSLIMIT_SENSITIVE`
+- `crypto_pwhash_PASSWD_MAX`
+- `crypto_pwhash_PASSWD_MIN`
+- `crypto_pwhash_SALTBYTES`
+- `crypto_pwhash_STRBYTES`
+- `crypto_pwhash_STRPREFIX`
 
 ## Notes
 
@@ -174,13 +174,13 @@ However, the best defense against brute-force password cracking is to use strong
 
 There is no “insecure” value for `memlimit`, though the more memory, the better.
 
-Do not forget to initialize the library with `sodium_init()`. `crypto_pwhash_*` will still work without doing so but possibly way slower.
+Do not forget to initialize the library with `sodium_init()`. `crypto_pwhash_*` will still work without doing so but possibly much slower.
 
 Do not use constants (including `crypto_pwhash_OPSLIMIT_*` and `crypto_pwhash_MEMLIMIT_*`) to verify a password or produce a deterministic output. Save the parameters, including the algorithm identifier, alongside the hash instead.
 
 By doing so, passwords can be rehashed using different parameters if required later on.
 
-For password verification, the recommended interface is `crypto_pwhash_str()` and `crypto_pwhash_str_verify()`. The string produced by `crypto_pwhash_str()` already includes an algorithm identifier and all the parameters, including the automatically generated salt, that were used to hash the password. Subsequently, `crypto_pwhash_str_verify()` automatically decodes these parameters
+For password verification, the recommended interface is `crypto_pwhash_str()` and `crypto_pwhash_str_verify()`. The string produced by `crypto_pwhash_str()` already includes an algorithm identifier and all the parameters, including the automatically generated salt, that were used to hash the password. Subsequently, `crypto_pwhash_str_verify()` automatically decodes these parameters.
 
 Plaintext passwords should not stay in memory longer than needed.
 
@@ -192,6 +192,8 @@ Since version 1.0.15, libsodium’s default algorithm is Argon2id.
 
 Passwords should generally not be used for encryption. If that must be done, then read the AEADs section first.
 
+Argon2id remains suitable for password hashing in post-quantum applications. Resistance to offline guessing still depends on password entropy and the configured cost parameters.
+
 ## Algorithm details
 
-  - [Argon2 v1.3](https://github.com/P-H-C/phc-winner-argon2/raw/master/argon2-specs.pdf)
+- [Argon2 v1.3](https://github.com/P-H-C/phc-winner-argon2/raw/master/argon2-specs.pdf)

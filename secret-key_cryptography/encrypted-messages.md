@@ -1,11 +1,13 @@
 # Encrypting a sequence or a set of dependent messages
 
-The `crypto_secretbox`, `crypto_box` and `crypto_seal` APIs are designed to encrypt **independent** messages.
+[AEAD](aead.md) and [`crypto_secretbox`](secretbox.md) authenticate each message independently.
+
+A valid tag does not tell the recipient whether a message was replayed or whether another message is missing.
 
 However, applications may wish to encrypt a set of messages with the following constraints:
 
-  - If a sequence of messages is encrypted, the decryption system must ensure that the complete, unmodified sequence has been properly received. In particular, it must guarantee that messages haven’t been added, removed, duplicated, truncated or reordered.
-  - If an unordered set of encrypted messages is transmitted (for example when using a protocol such as UDP), the decryption system must be able to reorder the messages.
+- If a sequence of messages is encrypted, the decryption system must ensure that the complete, unmodified sequence has been properly received. In particular, it must guarantee that messages haven’t been added, removed, duplicated, truncated or reordered.
+- If an unordered set of encrypted messages is transmitted (for example when using a protocol such as UDP), the decryption system must be able to reorder the messages.
 
 Simply encrypting individual messages with a random nonce doesn’t respect these constraints.
 
@@ -45,10 +47,10 @@ In order for the set of messages to be decrypted, the initialization vector must
 
 AEAD constructions encrypt messages and append an authentication tag. That authentication tag is computed using the following data:
 
-  - The secret key
-  - The nonce
-  - The message, before or after encryption
-  - Optionally, some additional data
+- The secret key
+- The nonce
+- The message, before or after encryption
+- Optionally, some additional data
 
 During the decryption process, the authentication tag is computed using the same data, and compared with the one that was attached to the ciphertext. If the tag is large enough, a valid authentication tag for a given ciphertext cannot be computed without knowing the secret key.
 
@@ -64,9 +66,9 @@ For a given key, nonce and message, the authentication tag will be different if 
 
 How additional data are used is specific to every application and protocol, but here are two sample use cases for them:
 
-  - **version identifiers:** using a version identifier as additional data allows the recipient of an encrypted message to check that the expected protocol version was used. If a valid secret key is used, but the version is not the one expected by the recipient, decryption will fail.
+- **version identifiers:** using a version identifier as additional data allows the recipient of an encrypted message to check that the expected protocol version was used. If a valid secret key is used, but the version is not the one expected by the recipient, decryption will fail.
 
-  - **timestamps:** when using a datagram-based transport protocol such as UDP, a timestamp can be included in every datagram, so that the recipient can ignore datagrams that are too old or in the future. A timestamp is not secret data and doesn’t have to be encrypted. Using the timestamp as additional data allows the recipient to confirm that a timestamp that appears to be valid hasn’t been tampered with.
+- **timestamps:** when using a datagram-based transport protocol such as UDP, a timestamp can be included in every datagram, so that the recipient can ignore datagrams that are too old or in the future. A timestamp is not secret data and doesn’t have to be encrypted. Using the timestamp as additional data allows the recipient to confirm that a timestamp that appears to be valid hasn’t been tampered with.
 
 ## Ordered and unordered messages
 
@@ -88,7 +90,9 @@ If two or more parties share the same secret key, increment the nonce after each
 
 Each party can start with a different initialization vector and send it to its peers, but a better approach is to simply use different keys. Even if `kAB` and `kBA` are known by both parties, messages sent by `A` to `B` are encrypted using the secret key `kAB`, whereas messages sent by `B` to `A` will be encrypted using `kBA`.
 
-The key exchange API (`crypto_kx()` functions) creates two different keys for that purpose.
+When using [`crypto_kem`](../public-key_cryptography/key_encapsulation.md) to establish a shared secret, derive `kAB` and `kBA` from that secret with [`crypto_kdf_derive_from_key()`](../key_derivation/README.md).
+
+Both parties use the same context and subkey IDs: for example, `1` for `kAB` and `2` for `kBA`.
 
 ## Short nonces
 
@@ -102,8 +106,8 @@ An alternative is to use a nonce extension mechanism. A large (160 bits or more)
 
 The actual encryption is done as follows:
 
-  - Using a pseudorandom function, a subkey and a shorter nonce are derived from the key and the large nonce
-  - The cipher is used with this subkey and short nonce to encrypt or decrypt a message
+- Using a pseudorandom function, a subkey and a shorter nonce are derived from the key and the large nonce
+- The cipher is used with this subkey and short nonce to encrypt or decrypt a message
 
 The following code snippet derives a 256-bit subkey and a 96-bit subnonce (these parameters can be used with AES-256) from a 256-bit key and an arbitrarily long nonce:
 
@@ -118,6 +122,8 @@ Note that the security of the cipher is reduced to the one of the hash function.
 
 Unless a cipher such as `AES` is a requirement, using a cipher with a longer nonce is easier and safer.
 
-## Note
+## Notes
 
 Please refer to the [main page on AEAD constructions](aead.md) for detailed information about the limitations of each construction.
+
+For post-quantum protection, use a securely established secret key and follow the chosen AEAD construction’s nonce and usage limits.

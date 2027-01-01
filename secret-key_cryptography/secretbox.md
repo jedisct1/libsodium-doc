@@ -25,14 +25,14 @@ if (crypto_secretbox_open_easy(decrypted, ciphertext, CIPHERTEXT_LEN, nonce, key
 
 This operation:
 
-  - Encrypts a message with a key and a nonce to keep it confidential
-  - Computes an authentication tag. This tag is used to make sure that the message hasn’t been tampered with before decrypting it.
+- Encrypts a message with a key and a nonce to keep it confidential
+- Computes an authentication tag. This tag is used to make sure that the message hasn’t been tampered with before decrypting it.
 
 A single key is used both to encrypt/authenticate and verify/decrypt messages. For this reason, it is critical to keep the key confidential.
 
 The nonce doesn’t have to be confidential, but it should never ever be reused with the same key. The easiest way to generate a nonce is to use `randombytes_buf()`.
 
-Messages encrypted are assumed to be independent. If multiple messages are sent using this API and random nonces, there will be no way to detect if a message has been received twice, or if messages have been reordered. If this is a requirement, see the [encrypting a sequence of a set of related messages](encrypted-messages.md) section.
+Messages encrypted are assumed to be independent. If multiple messages are sent using this API and random nonces, there will be no way to detect if a message has been received twice, or if messages have been reordered. If this is a requirement, see the [encrypting a sequence or a set of related messages](encrypted-messages.md) section.
 
 ## Combined mode
 
@@ -107,25 +107,27 @@ void crypto_secretbox_keygen(unsigned char k[crypto_secretbox_KEYBYTES]);
 
 This helper function introduced in libsodium 1.0.12 creates a random key `k`.
 
-It is equivalent to calling `randombytes_buf()` but improves code clarity and can prevent misuse by ensuring that the provided key length is always be correct.
+It is equivalent to calling `randombytes_buf()` but improves code clarity and can prevent misuse by ensuring that the provided key length is always correct.
 
 ## Constants
 
-  - `crypto_secretbox_KEYBYTES`
-  - `crypto_secretbox_MACBYTES`
-  - `crypto_secretbox_NONCEBYTES`
+- `crypto_secretbox_KEYBYTES`
+- `crypto_secretbox_MACBYTES`
+- `crypto_secretbox_NONCEBYTES`
 
 ## Algorithm details
 
-  - Encryption: XSalsa20 stream cipher
-  - Authentication: Poly1305 MAC
+- Encryption: XSalsa20 stream cipher
+- Authentication: Poly1305 MAC
 
 ## Notes
 
-Internally, `crypto_secretbox` calls `crypto_stream_xor()` to encrypt the message. As a result, a secret key used with the former should not be reused with the later. But as a general rule, a key should not be reused for different purposes.
+Internally, `crypto_secretbox` calls `crypto_stream_xor()` to encrypt the message. As a result, a secret key used with the former should not be reused with the latter. But as a general rule, a key should not be reused for different purposes.
 
 The original NaCl `crypto_secretbox` API is also supported, albeit not recommended.
 
 `crypto_secretbox()` takes a pointer to 32 bytes before the message, and stores the ciphertext 16 bytes after the destination pointer, the first 16 bytes being overwritten with zeros. `crypto_secretbox_open()` takes a pointer to 16 bytes before the ciphertext and stores the message 32 bytes after the destination pointer, overwriting the first 32 bytes with zeros.
 
 The `_easy` and `_detached` APIs are faster and improve usability by not requiring padding, copying or tricky pointer arithmetic.
+
+XSalsa20-Poly1305 is expected to provide post-quantum protection with a securely established 256-bit secret key and no nonce reuse.

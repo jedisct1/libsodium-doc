@@ -2,11 +2,11 @@
 
 The library provides a set of functions to generate unpredictable data, suitable for creating secret keys.
 
-  - On Windows systems, the `RtlGenRandom()` function is used.
-  - On OpenBSD, the `arc4random()` function is used.
-  - On recent FreeBSD and Linux kernels, the `getrandom` system call is used.
-  - On other Unices, the `/dev/urandom` device is used.
-  - If none of these options can safely be used, custom implementations can easily be hooked.
+- On Windows systems, the `RtlGenRandom()` function is used.
+- On OpenBSD, the `arc4random()` function is used.
+- On recent FreeBSD and Linux kernels, the `getrandom` system call is used.
+- On other Unices, the `/dev/urandom` device is used.
+- If none of these options can safely be used, custom implementations can easily be hooked.
 
 ## Usage
 
@@ -57,6 +57,8 @@ The `randombytes_stir()` function reseeds the pseudo-random number generator if 
 
 If a non-default implementation is being used (see `randombytes_set_implementation()`), `randombytes_stir()` must be called by the child after a `fork()` call.
 
-## Note
+## Notes
 
 If this is used in an application inside a VM, and the VM is snapshotted and restored, then the above functions may produce the same output.
+
+ChaCha20-based `randombytes_buf_deterministic()` is expected to resist quantum prediction when its 256-bit seed is secret and uniformly random. A predictable seed does not produce secure randomness.

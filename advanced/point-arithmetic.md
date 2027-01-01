@@ -4,6 +4,10 @@ A set of low-level APIs to perform computations over the edwards25519 curve, onl
 
 Points are represented as their Y coordinate.
 
+Use these operations when a protocol requires edwards25519 arithmetic.
+
+For new public-key encryption, establish a shared secret with [`crypto_kem`](../public-key_cryptography/key_encapsulation.md) and encrypt the payload with [AEAD](../secret-key_cryptography/aead.md) or [`crypto_secretbox`](../secret-key_cryptography/secretbox.md) rather than building an encryption scheme from point operations.
+
 ## Example
 
 Perform a secure two-party computation of `f(x) = p(x)^k`. `x` is the input sent to the second party by the first party after blinding it using a random invertible scalar `r`, and `k` is a secret key only known by the second party. `p(x)` is a hash-to-curve function.
@@ -105,7 +109,7 @@ Fills `p` with the representation of a random group element.
 int crypto_core_ed25519_from_uniform(unsigned char *p, const unsigned char *r);
 ```
 
-The `crypto_core_ed25519_from_uniform()` function maps a 32 bytes vector `r` to a point, and stores its compressed representation into `p`.
+The `crypto_core_ed25519_from_uniform()` function maps a 32-byte vector `r` to a point, and stores its compressed representation into `p`.
 
 The point is guaranteed to be on the main subgroup.
 
@@ -145,7 +149,7 @@ int crypto_scalarmult_ed25519_noclamp(unsigned char *q, const unsigned char *n,
                                       const unsigned char *p);
 ```
 
-The function verifies that `p` is on the prime-order subgroup before performing the multiplication, and return `-1` if this is not the case or `n` is `0`. It returns `0` on success.
+The function verifies that `p` is on the prime-order subgroup before performing the multiplication, and returns `-1` if this is not the case or `n` is `0`. It returns `0` on success.
 
 ``` c
 int crypto_scalarmult_ed25519_base_noclamp(unsigned char *q, const unsigned char *n);
@@ -185,7 +189,7 @@ A random scalar can be obtained using the `crypto_core_ed25519_scalar_random()` 
 void crypto_core_ed25519_scalar_random(unsigned char *r);
 ```
 
-`crypto_core_ed25519_scalar_random()` fills `r` with a `crypto_core_ed25519_SCALARBYTES` bytes representation of the scalar in the `]0..L[` interval.
+`crypto_core_ed25519_scalar_random()` fills `r` with a `crypto_core_ed25519_SCALARBYTES`-byte representation of the scalar in the `]0..L[` interval.
 
 A scalar in the `[0..L[` interval can also be obtained by reducing a possibly larger value:
 
@@ -238,12 +242,12 @@ The `crypto_core_ed25519_scalar_mul()` function stores `x * y (mod L)` into `z`.
 
 ## Constants
 
-  - `crypto_scalarmult_ed25519_BYTES`
-  - `crypto_scalarmult_ed25519_SCALARBYTES`
-  - `crypto_core_ed25519_BYTES`
-  - `crypto_core_ed25519_UNIFORMBYTES`
-  - `crypto_core_ed25519_SCALARBYTES`
-  - `crypto_core_ed25519_NONREDUCEDSCALARBYTES`
+- `crypto_scalarmult_ed25519_BYTES`
+- `crypto_scalarmult_ed25519_SCALARBYTES`
+- `crypto_core_ed25519_BYTES`
+- `crypto_core_ed25519_UNIFORMBYTES`
+- `crypto_core_ed25519_SCALARBYTES`
+- `crypto_core_ed25519_NONREDUCEDSCALARBYTES`
 
 ## Note
 

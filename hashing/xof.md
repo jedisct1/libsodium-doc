@@ -2,12 +2,12 @@
 
 An extendable output function (XOF) is similar to a hash function, but its output can be extended to any desired length.
 
-Unlike a hash function where the output size is fixed, a XOF can produce output of arbitrary length from the same input, making it useful for key derivation, stream generation, and applications where variable-length output is needed.
+Unlike a hash function where the output size is fixed, an XOF can produce output of arbitrary length from the same input, making it useful for key derivation, stream generation, and applications where variable-length output is needed.
 
 libsodium provides two families of XOFs:
 
-  - SHAKE: NIST-standardized XOFs from [FIPS 202](https://csrc.nist.gov/pubs/fips/202/final)
-  - TurboSHAKE: Faster variants using reduced-round Keccak, standardized in [RFC 9861](https://www.rfc-editor.org/rfc/rfc9861.html)
+- SHAKE: NIST-standardized XOFs from [FIPS 202](https://csrc.nist.gov/pubs/fips/202/final)
+- TurboSHAKE: Faster variants using reduced-round Keccak, standardized in [RFC 9861](https://www.rfc-editor.org/rfc/rfc9861.html)
 
 ## Single-part example
 
@@ -64,10 +64,10 @@ crypto_xof_turboshake128_squeeze(&state, key3, sizeof key3);
 
 XOFs can be used as:
 
-  - Hash functions: producing fixed-length digests
-  - Key derivation functions: deriving multiple keys from a seed
-  - Deterministic random generators: expanding a seed into arbitrary-length output
-  - Domain-separated hashing: using custom domain separators
+- Hash functions: producing fixed-length digests
+- Key derivation functions: deriving multiple keys from a seed
+- Deterministic random generators: expanding a seed into arbitrary-length output
+- Domain-separated hashing: using custom domain separators
 
 ## Real-world use cases
 
@@ -76,8 +76,8 @@ XOFs can be used as:
 XOFs naturally support deriving multiple independent keys by squeezing repeatedly:
 
 ``` c
-unsigned char master_key[32];
-/* ... master_key is established via key exchange or similar ... */
+unsigned char master_key[crypto_kem_SHAREDSECRETBYTES];
+/* ... obtain master_key from crypto_kem_enc() or crypto_kem_dec() ... */
 
 crypto_xof_turboshake128_state state;
 crypto_xof_turboshake128_init(&state);
@@ -140,12 +140,12 @@ crypto_xof_turboshake128(uniform_bytes, sizeof uniform_bytes,
 
 ### Replacing HKDF-Expand
 
-When you have a uniformly random key and need to derive multiple outputs, a XOF is simpler than HKDF:
+When you have a uniformly random key and need to derive multiple outputs, an XOF is simpler than HKDF:
 
 ``` c
 /* Instead of multiple HKDF-Expand calls with different info strings,
    just squeeze the outputs you need */
-unsigned char prk[32]; /* pseudorandom key from key exchange */
+unsigned char prk[crypto_kem_SHAREDSECRETBYTES]; /* shared secret from encapsulation or decapsulation */
 
 crypto_xof_turboshake128_state state;
 crypto_xof_turboshake128_init(&state);
@@ -210,17 +210,17 @@ Calling `crypto_xof_shake256_init()` is equivalent to calling `crypto_xof_shake2
 
 ### Constants
 
-  - `crypto_xof_shake256_BLOCKBYTES` (136)
-  - `crypto_xof_shake256_STATEBYTES` (256)
-  - `crypto_xof_shake256_DOMAIN_STANDARD` (0x1F): the domain separator used by `crypto_xof_shake256_init()`
-  - `crypto_xof_shake128_BLOCKBYTES` (168)
-  - `crypto_xof_shake128_STATEBYTES` (256)
-  - `crypto_xof_shake128_DOMAIN_STANDARD` (0x1F): the domain separator used by `crypto_xof_shake128_init()`
+- `crypto_xof_shake256_BLOCKBYTES` (136)
+- `crypto_xof_shake256_STATEBYTES` (256)
+- `crypto_xof_shake256_DOMAIN_STANDARD` (0x1F): the domain separator used by `crypto_xof_shake256_init()`
+- `crypto_xof_shake128_BLOCKBYTES` (168)
+- `crypto_xof_shake128_STATEBYTES` (256)
+- `crypto_xof_shake128_DOMAIN_STANDARD` (0x1F): the domain separator used by `crypto_xof_shake128_init()`
 
 ### Data types
 
-  - `crypto_xof_shake256_state`
-  - `crypto_xof_shake128_state`
+- `crypto_xof_shake256_state`
+- `crypto_xof_shake128_state`
 
 ## TurboSHAKE
 
@@ -289,39 +289,39 @@ Calling `crypto_xof_turboshake256_init()` is equivalent to calling `crypto_xof_t
 
 ### Constants
 
-  - `crypto_xof_turboshake256_BLOCKBYTES` (136)
-  - `crypto_xof_turboshake256_STATEBYTES` (256)
-  - `crypto_xof_turboshake256_DOMAIN_STANDARD` (0x1F): the domain separator used by `crypto_xof_turboshake256_init()`
-  - `crypto_xof_turboshake128_BLOCKBYTES` (168)
-  - `crypto_xof_turboshake128_STATEBYTES` (256)
-  - `crypto_xof_turboshake128_DOMAIN_STANDARD` (0x1F): the domain separator used by `crypto_xof_turboshake128_init()`
+- `crypto_xof_turboshake256_BLOCKBYTES` (136)
+- `crypto_xof_turboshake256_STATEBYTES` (256)
+- `crypto_xof_turboshake256_DOMAIN_STANDARD` (0x1F): the domain separator used by `crypto_xof_turboshake256_init()`
+- `crypto_xof_turboshake128_BLOCKBYTES` (168)
+- `crypto_xof_turboshake128_STATEBYTES` (256)
+- `crypto_xof_turboshake128_DOMAIN_STANDARD` (0x1F): the domain separator used by `crypto_xof_turboshake128_init()`
 
 ### Data types
 
-  - `crypto_xof_turboshake256_state`
-  - `crypto_xof_turboshake128_state`
+- `crypto_xof_turboshake256_state`
+- `crypto_xof_turboshake128_state`
 
 ## Which variant to use
 
 TurboSHAKE128 is the recommended choice for most applications. It offers:
 
-  - Great performance (\~2x faster than SHAKE)
-  - 128-bit security, which is more than sufficient for virtually all use cases
-  - Built-in domain separation support
-  - Standardized in RFC 9861
+- Great performance (\~2x faster than SHAKE)
+- 128-bit security, which is more than sufficient for virtually all use cases
+- Built-in domain separation support
+- Standardized in RFC 9861
 
 Use a different variant only if you have specific requirements:
 
-  - SHAKE256 or TurboSHAKE256: When you need 256-bit collision resistance
-  - SHAKE128/SHAKE256: When NIST FIPS 202 compliance is mandated
+- SHAKE256 or TurboSHAKE256: When you need 256-bit collision resistance
+- SHAKE128/SHAKE256: When NIST FIPS 202 compliance is mandated
 
 The “128” and “256” in the names refer to security levels, not output sizes. All variants can produce output of any length.
 
 Security considerations:
 
-When using a XOF as a hash function (collision resistance matters), the output should be at least twice the security level. TurboSHAKE128 with a 32-byte output provides full 128-bit collision resistance. Shorter outputs reduce collision resistance proportionally: a 16-byte output only provides 64-bit collision resistance.
+When using an XOF as a hash function (collision resistance matters), the output should be at least twice the security level. TurboSHAKE128 with a 32-byte output provides full 128-bit collision resistance. Shorter outputs reduce collision resistance proportionally: a 16-byte output only provides 64-bit collision resistance.
 
-When using a XOF for key derivation or as a PRF (preimage resistance matters), the output length doesn’t affect security as long as you’re using it correctly. TurboSHAKE128 provides 128-bit preimage resistance regardless of output length.
+For key derivation, choose an output length appropriate for the derived key. Both the input secret and the output length limit the security of that key.
 
 ``` c
 /* TurboSHAKE128 producing a 256-bit hash - full 128-bit security */
@@ -348,10 +348,7 @@ All four XOFs are based on the Keccak-p (SHA-3) permutation:
 | TurboSHAKE128 | 128-bit | 168 bytes | 12 |
 | TurboSHAKE256 | 256-bit | 136 bytes | 12 |
 
-The security level indicates resistance to generic attacks:
-
-  - 128-bit security: collision resistance up to 2^64 work, preimage resistance up to 2^128 work
-  - 256-bit security: collision resistance up to 2^128 work, preimage resistance up to 2^256 work
+The security column gives the classical security target with sufficiently long output. Shorter outputs reduce resistance to generic attacks.
 
 ## Notes
 
@@ -362,3 +359,5 @@ The state should not be used after the object has been squeezed unless it is rei
 These functions are deterministic: the same input always produces the same output. They are not suitable for password hashing. For that purpose, use the [password hashing](../password_hashing/README.md) API.
 
 These functions were introduced in libsodium 1.0.21.
+
+SHAKE and TurboSHAKE are suitable for post-quantum use. Choose the variant and output length based on the security requirements of your application.

@@ -8,8 +8,8 @@ Internally, ChaCha20 works like a block cipher used in counter mode. It includes
 
 Two variants of the ChaCha20 cipher are implemented in libsodium:
 
-  - The original ChaCha20 cipher with a 64-bit nonce and a 64-bit counter, allowing a practically unlimited amount of data to be encrypted with the same `(key, nonce)` pair.
-  - The IETF variant increases the nonce size to 96 bits, but reduces the counter size down to 32 bits, allowing only up to 256 GB of data to be safely encrypted with a given `(key, nonce)` pair.
+- The original ChaCha20 cipher with a 64-bit nonce and a 64-bit counter, allowing a practically unlimited amount of data to be encrypted with the same `(key, nonce)` pair.
+- The IETF variant increases the nonce size to 96 bits, but reduces the counter size down to 32 bits, allowing only up to 256 GB of data to be safely encrypted with a given `(key, nonce)` pair.
 
 These primitives should only be used to implement protocols that specifically require them. For all other applications, it is recommended to use the high-level `crypto_stream` API (XSalsa20) or the ChaCha20-based construction with an extended nonce, XChaCha20 (`crypto_stream_xchacha20`).
 
@@ -83,13 +83,15 @@ This permits direct access to any block without having to compute the previous o
 
 ## Constants
 
-  - `crypto_stream_chacha20_KEYBYTES`
-  - `crypto_stream_chacha20_NONCEBYTES`
-  - `crypto_stream_chacha20_ietf_KEYBYTES`
-  - `crypto_stream_chacha20_ietf_NONCEBYTES`
+- `crypto_stream_chacha20_KEYBYTES`
+- `crypto_stream_chacha20_NONCEBYTES`
+- `crypto_stream_chacha20_ietf_KEYBYTES`
+- `crypto_stream_chacha20_ietf_NONCEBYTES`
 
 ## Notes
 
 The nonce is short. In order to prevent nonce reuse, if a key is being reused, it is recommended to increment the previous nonce instead of generating a random nonce every time a new stream is required.
 
-With the IETF variant, up to 256 GB can be produced from the a (`key`, `nonce`) pair. The original design doesn’t have this limitation.
+With the IETF variant, up to 256 GB can be produced from a (`key`, `nonce`) pair. The original design doesn’t have this limitation.
+
+ChaCha20 is expected to provide post-quantum confidentiality with a securely established 256-bit secret key and no nonce reuse. It does not authenticate ciphertexts.

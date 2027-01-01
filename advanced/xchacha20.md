@@ -48,15 +48,17 @@ void crypto_stream_xchacha20_keygen(unsigned char k[crypto_stream_xchacha20_KEYB
 
 This helper function introduced in libsodium 1.0.12 creates a random key `k`.
 
-It is equivalent to calling `randombytes_buf()` but improves code clarity and can prevent misuse by ensuring that the provided key length is always be correct.
+It is equivalent to calling `randombytes_buf()` but improves code clarity and can prevent misuse by ensuring that the provided key length is always correct.
 
 ## Constants
 
-  - `crypto_stream_xchacha20_KEYBYTES`
-  - `crypto_stream_xchacha20_NONCEBYTES`
+- `crypto_stream_xchacha20_KEYBYTES`
+- `crypto_stream_xchacha20_NONCEBYTES`
 
 ## Notes
 
 Unlike plain ChaCha20, the nonce is 192 bits long, so that generating a random nonce for every message is safe. If the output of the PRNG is indistinguishable from random data, the probability for a collision to happen is negligible.
 
 XChaCha20 was implemented in libsodium 1.0.12.
+
+XChaCha20 is expected to provide post-quantum confidentiality with a securely established 256-bit secret key and no nonce reuse. It does not authenticate ciphertexts.

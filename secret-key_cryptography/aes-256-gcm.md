@@ -57,8 +57,8 @@ if (ciphertext_len < crypto_aead_aes256gcm_ABYTES ||
 
 This operation:
 
-  - Encrypts a message with a key and a nonce to keep it confidential
-  - Computes an authentication tag. This tag is used to make sure that the message, as well as optional, non-confidential (non-encrypted) data, haven’t been tampered with.
+- Encrypts a message with a key and a nonce to keep it confidential
+- Computes an authentication tag. This tag is used to make sure that the message, as well as optional, non-confidential (non-encrypted) data, haven’t been tampered with.
 
 A typical use case for additional data is to store protocol-specific metadata about the message, such as its length and encoding.
 
@@ -161,7 +161,7 @@ int crypto_aead_aes256gcm_encrypt_detached(unsigned char *c,
 
 `crypto_aead_aes256gcm_encrypt_detached()` encrypts a message `m` whose length is `mlen` bytes using a secret key `k` (`crypto_aead_aes256gcm_KEYBYTES` bytes) and a public nonce `npub` (`crypto_aead_aes256gcm_NPUBBYTES` bytes).
 
-The encrypted message in put into `c`. A tag authenticating both the confidential message `m` and `adlen` bytes of non-confidential data `ad` is put into `mac`.
+The encrypted message is put into `c`. A tag authenticating both the confidential message `m` and `adlen` bytes of non-confidential data `ad` is put into `mac`.
 
 `ad` can also be a `NULL` pointer if no additional data are required.
 
@@ -201,18 +201,26 @@ void crypto_aead_aes256gcm_keygen(unsigned char k[crypto_aead_aes256gcm_KEYBYTES
 
 This helper function introduced in libsodium 1.0.12 creates a random key `k`.
 
-It is equivalent to calling `randombytes_buf()` but improves code clarity and can prevent misuse by ensuring that the provided key length is always be correct.
+It is equivalent to calling `randombytes_buf()` but improves code clarity and can prevent misuse by ensuring that the provided key length is always correct.
 
 ## Constants
 
-  - `crypto_aead_aes256gcm_KEYBYTES`
-  - `crypto_aead_aes256gcm_NPUBBYTES`
-  - `crypto_aead_aes256gcm_ABYTES`
+- `crypto_aead_aes256gcm_KEYBYTES`
+- `crypto_aead_aes256gcm_NPUBBYTES`
+- `crypto_aead_aes256gcm_ABYTES`
 
 ## Notes
 
 The nonce is 96 bits long. In order to prevent nonce reuse, if a key is being reused, it is recommended to increment the previous nonce instead of generating a random nonce for each message.
 
-To prevent nonce reuse in a client-server protocol, either use different keys for each direction, or make sure that a bit is masked in one direction, and set in the other. The `crypto_kx_*()` API can be used to do so.
+Use a separate AES-GCM key for each direction of a client-server protocol.
+
+After establishing a shared secret with [`crypto_kem`](../public-key_cryptography/key_encapsulation.md), derive both keys with [`crypto_kdf_derive_from_key()`](../key_derivation/README.md).
+
+Use the same context and distinct subkey IDs for client-to-server and server-to-client traffic.
+
+If both directions must use the same key, reserve one nonce bit for the direction and use a counter for the remaining bits.
 
 When using AES-GCM, it is also recommended to switch to a new key before reaching \~ 350 GB encrypted with the same key. If frequent rekeying is not an option, use (X)ChaCha20-Poly1305 instead.
+
+AES256-GCM is expected to provide post-quantum protection with a securely established secret key, provided its nonce and usage limits are respected.

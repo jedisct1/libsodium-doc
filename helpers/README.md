@@ -42,7 +42,7 @@ The `sodium_hex2bin()` function parses a hexadecimal string `hex` and converts i
 
 `ignore` is a string of characters to skip. For example, the string `": "` allows colons and spaces to be present at any location in the hexadecimal string. These characters will just be ignored. As a result, `"69:FC"`, `"69 FC"`, `"69 : FC"` and `"69FC"` will be valid inputs and produce the same output.
 
-`ignore` can be set to `NULL` to disallow any non-hexadecimal character.
+`ignore` can be set to `NULL` to disallow any non-hexadecimal character. Null bytes (`\0`) are never ignored.
 
 `bin_maxlen` is the maximum number of bytes to put into `bin`.
 
@@ -66,10 +66,10 @@ char *sodium_bin2base64(char * const b64, const size_t b64_maxlen,
 
 The `sodium_bin2base64()` function encodes `bin` as a Base64 string. `variant` must be one of:
 
-  - `sodium_base64_VARIANT_ORIGINAL`
-  - `sodium_base64_VARIANT_ORIGINAL_NO_PADDING`
-  - `sodium_base64_VARIANT_URLSAFE`
-  - `sodium_base64_VARIANT_URLSAFE_NO_PADDING`
+- `sodium_base64_VARIANT_ORIGINAL`
+- `sodium_base64_VARIANT_ORIGINAL_NO_PADDING`
+- `sodium_base64_VARIANT_URLSAFE`
+- `sodium_base64_VARIANT_URLSAFE_NO_PADDING`
 
 None of these Base64 variants provides any form of encryption; just like hex encoding, anyone can decode them.
 
@@ -86,7 +86,7 @@ int sodium_base642bin(unsigned char * const bin, const size_t bin_maxlen,
                       const char ** const b64_end, const int variant);
 ```
 
-The `sodium_base642bin()` function decodes a Base64 string using the given variant and an optional set of characters to ignore (typically: whitespaces and newlines).
+The `sodium_base642bin()` function decodes a Base64 string using the given variant and an optional set of characters to ignore (typically: whitespaces and newlines). Null bytes (`\0`) are never ignored.
 
 If `b64_end` is not `NULL`, it will be set to the address of the first byte after the last valid parsed character.
 
@@ -102,7 +102,7 @@ It returns `-1` if more than `bin_maxlen` bytes would be required to store the p
 void sodium_increment(unsigned char *n, const size_t nlen);
 ```
 
-The `sodium_increment()` function takes a pointer to an arbitrary-long unsigned number and increments it.
+The `sodium_increment()` function takes a pointer to an arbitrarily-long unsigned number and increments it.
 
 It runs in constant time for a given length and considers the number to be encoded in a little-endian format.
 
@@ -138,9 +138,9 @@ int sodium_compare(const void * const b1_, const void * const b2_, size_t len);
 
 Given `b1_` and `b2_`, two `len` bytes numbers encoded in little-endian format, this function returns:
 
-  - `-1` if `b1_` is less than `b2_`
-  - `0` if `b1_` equals `b2_`
-  - `1` if `b1_` is greater than `b2_`
+- `-1` if `b1_` is less than `b2_`
+- `0` if `b1_` equals `b2_`
+- `1` if `b1_` is greater than `b2_`
 
 The comparison is done in constant time for a given length.
 

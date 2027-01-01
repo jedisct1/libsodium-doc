@@ -108,7 +108,7 @@ int crypto_aead_chacha20poly1305_ietf_encrypt_detached(unsigned char *c,
 
 The `crypto_aead_chacha20poly1305_ietf_encrypt_detached()` function encrypts a message `m` with a key `k` and a nonce `npub`. It puts the resulting ciphertext, whose length is equal to the message, into `c`.
 
-It also computes a tag that authenticates the ciphertext as well as optional, additional data `ad` of length `adlen`. This tag is put into `mac`, and its length is `crypto_aead_chacha20poly1305_IETF_ABYTES` bytes.
+It also computes a tag that authenticates the ciphertext as well as optional, additional data `ad` of length `adlen`. This tag is put into `mac`, and its length is `crypto_aead_chacha20poly1305_IETF_ABYTES` bytes. The actual number of bytes written to `mac` is stored in `*maclen_p`; passing `NULL` for `maclen_p` is safe and recommended.
 
 `nsec` is not used by this particular construction and should always be `NULL`.
 
@@ -138,20 +138,20 @@ void crypto_aead_chacha20poly1305_ietf_keygen(unsigned char k[crypto_aead_chacha
 
 This helper function introduced in libsodium 1.0.12 creates a random key `k`.
 
-It is equivalent to calling `randombytes_buf()` but improves code clarity and can prevent misuse by ensuring that the provided key length is always be correct.
+It is equivalent to calling `randombytes_buf()` but improves code clarity and can prevent misuse by ensuring that the provided key length is always correct.
 
 ## Constants
 
-  - `crypto_aead_chacha20poly1305_IETF_ABYTES`
-  - `crypto_aead_chacha20poly1305_IETF_KEYBYTES`
-  - `crypto_aead_chacha20poly1305_IETF_NPUBBYTES`
+- `crypto_aead_chacha20poly1305_IETF_ABYTES`
+- `crypto_aead_chacha20poly1305_IETF_KEYBYTES`
+- `crypto_aead_chacha20poly1305_IETF_NPUBBYTES`
 
 On earlier versions, use `crypto_aead_chacha20poly1305_KEYBYTES` and `crypto_aead_chacha20poly1305_NPUBBYTES` - The nonce size is the only constant that differs between the original variant and the IETF variant.
 
 ## Algorithm details
 
-  - Encryption: ChaCha20 stream cipher
-  - Authentication: Poly1305 MAC
+- Encryption: ChaCha20 stream cipher
+- Authentication: Poly1305 MAC
 
 ## Notes
 
@@ -159,6 +159,8 @@ In order to prevent nonce reuse, if a key is being reused, it is recommended to 
 
 To prevent nonce reuse in a client-server protocol, either use different keys for each direction, or make sure that a bit is masked in one direction, and set in the other.
 
+This construction is expected to provide post-quantum protection with a securely established 256-bit secret key and no nonce reuse.
+
 ## See also
 
-  - [ChaCha20 and Poly1305 for IETF protocols](https://datatracker.ietf.org/doc/html/rfc7539) - Specification of the IETF variant
+- [ChaCha20 and Poly1305 for IETF protocols](https://datatracker.ietf.org/doc/html/rfc7539) - Specification of the IETF variant

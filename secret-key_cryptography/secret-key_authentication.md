@@ -27,10 +27,10 @@ However, even if the message is public, knowing the key is required in order to 
 
 A typical use case is:
 
-  - `A` prepares a message, adds an authentication tag, and sends it to `B`
-  - `A` doesn’t store the message
-  - Later on, `B` sends the message and the authentication tag to `A`
-  - `A` uses the authentication tag to verify that it created this message.
+- `A` prepares a message, adds an authentication tag, and sends it to `B`
+- `A` doesn’t store the message
+- Later on, `B` sends the message and the authentication tag to `A`
+- `A` uses the authentication tag to verify that it created this message.
 
 This operation does *not* encrypt the message. It only computes and verifies an authentication tag.
 
@@ -58,13 +58,17 @@ void crypto_auth_keygen(unsigned char k[crypto_auth_KEYBYTES]);
 
 This helper function introduced in libsodium 1.0.12 creates a random key `k`.
 
-It is equivalent to calling `randombytes_buf()` but improves code clarity and can prevent misuse by ensuring that the provided key length is always be correct.
+It is equivalent to calling `randombytes_buf()` but improves code clarity and can prevent misuse by ensuring that the provided key length is always correct.
 
 ## Constants
 
-  - `crypto_auth_BYTES`
-  - `crypto_auth_KEYBYTES`
+- `crypto_auth_BYTES`
+- `crypto_auth_KEYBYTES`
 
 ## Algorithm details
 
-  - HMAC-SHA512-256
+- HMAC-SHA-512-256
+
+## Notes
+
+HMAC-SHA-512-256 is expected to provide post-quantum authentication with a securely established 256-bit secret key. Anyone who knows the key can create a valid tag.

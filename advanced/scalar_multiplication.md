@@ -2,7 +2,11 @@
 
 Sodium provides an API for X25519, the Diffie-Hellman function over Curve25519 defined in [RFC 7748](https://www.rfc-editor.org/rfc/rfc7748.txt). It performs clamped scalar multiplication on the u-coordinate of points, and is specifically designed for key exchange. It can be used to compute a shared secret from two parties’ keys, or to derive an X25519 public key from a secret key.
 
-On current libsodium versions, you generally want to use the [`crypto_kx`](../key_exchange/README.md) API for key exchange instead.
+Use this primitive when a protocol specifically requires X25519.
+
+For new public-key encryption, use the hybrid post-quantum [`crypto_kem`](../public-key_cryptography/key_encapsulation.md) API to establish a shared secret, then encrypt the messages with [AEAD](../secret-key_cryptography/aead.md) or [`crypto_secretbox`](../secret-key_cryptography/secretbox.md).
+
+X25519 alone does not provide post-quantum security.
 
 ## Usage
 
@@ -25,7 +29,7 @@ This function can be used to compute a shared secret `q` given a user’s secret
 
 `q` represents the X coordinate of a point on the curve. As a result, the number of possible keys is limited to the group size (≈2^252), which is smaller than the key space.
 
-For this reason, and to mitigate subtle attacks due to the fact many (`p`, `n`) pairs produce the same result, using the output of the multiplication `q` directly as a shared key is not recommended.
+For this reason, and to mitigate subtle attacks due to the fact that many (`p`, `n`) pairs produce the same result, using the output of the multiplication `q` directly as a shared key is not recommended.
 
 A better way to compute a shared key is `h(q ‖ pk1 ‖ pk2)`, with `pk1` and `pk2` being the public keys.
 
@@ -107,8 +111,8 @@ crypto_generichash_final(&h, session_keypair_by_client, sizeof session_keypair_b
 
 ## Constants
 
-  - `crypto_scalarmult_BYTES`
-  - `crypto_scalarmult_SCALARBYTES`
+- `crypto_scalarmult_BYTES`
+- `crypto_scalarmult_SCALARBYTES`
 
 ## Notes
 
@@ -118,4 +122,4 @@ As X25519 encodes a field element that is always smaller than 2^255, the top bit
 
 ## Algorithm
 
-  - X25519 (ECDH over Curve25519) - [RFC 7748](https://www.rfc-editor.org/rfc/rfc7748.txt)
+- X25519 (ECDH over Curve25519) - [RFC 7748](https://www.rfc-editor.org/rfc/rfc7748.txt)
